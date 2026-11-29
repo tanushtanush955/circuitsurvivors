@@ -35,3 +35,4 @@ use the editor.
 - Apply the user-directed glass theme through a separate shared stylesheet after captured page styles so imported structure stays intact.
 - Keep the core's Three.js renderer inside the imported home route with dynamic imports in an effect, disposal on unmount, and ResizeObserver sizing; this preserves SSR and captured structure.
 - Mount the app-only robotics cursor in the shared root, disabling it on coarse pointers; this keeps it consistent across retained pages and dialogs.
+- Keep site-wide presentation motion in the root's pathname-scoped effect and shared glass stylesheet, using delegated pointer events and observers with cleanup and reduced-motion guards; this preserves imported controls without per-page rewrites.

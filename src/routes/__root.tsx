@@ -7,6 +7,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useLocation,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -132,6 +133,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useWebsiteMotion();
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -156,5 +158,43 @@ function RoboticsCursor() {
     document.addEventListener('pointermove', move, { passive: true }); document.addEventListener('pointerleave', leave);
     return () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); };
   }, []);
-  return <div ref={cursor} className="robotics-cursor" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M16 2v4M5 11H2v12h3M27 11h3v12h-3"/><rect x="6" y="8" width="20" height="18" rx="4"/><path d="M11 21h10M11 14v3M21 14v3"/><circle cx="16" cy="2" r="1"/></svg><span /></div>;
+  return <div ref={cursor} className="robotics-cursor" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M16 2v4M5 11H2v12h3M27 11h3v12h-3"/><rect x="6" y="8" width="20" height="18" rx="4"/><path d="M11 21h10M11 14v3M21 14v3"/><circle cx="16" cy="2" r="1"/></svg></div>;
+}
+
+function useWebsiteMotion() {
+  const pathname = useLocation({ select: location => location.pathname });
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = window.matchMedia('(pointer: fine)');
+    let current: HTMLElement | null = null;
+    let frame = 0;
+    const clear = () => { if (current) { current.style.removeProperty('--tilt-x'); current.style.removeProperty('--tilt-y'); current.removeAttribute('data-tilted'); current = null; } };
+    const move = (event: PointerEvent) => {
+      if (reduced.matches || !fine.matches || event.pointerType === 'touch') return;
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>('main .card, main .spot, main figure') : null;
+      if (target !== current) { clear(); current = target; }
+      if (!target) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const box = target.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - box.top) / box.height));
+        target.style.setProperty('--tilt-x', `${(0.5 - y) * 7}deg`);
+        target.style.setProperty('--tilt-y', `${(x - 0.5) * 7}deg`);
+        target.style.setProperty('--shine-x', `${x * 100}%`);
+        target.style.setProperty('--shine-y', `${y * 100}%`);
+        target.dataset['tilted'] = 'true';
+      });
+    };
+    const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('motion-entered'); observer.unobserve(entry.target); } }); }, { threshold: .08 });
+    const elements = new Set<Element>();
+    const discover = () => { document.querySelectorAll('main .card, main .spot, main figure').forEach(element => { if (elements.has(element)) return; elements.add(element); element.classList.add('motion-ready'); observer.observe(element); }); };
+    discover();
+    const mutations = new MutationObserver(discover);
+    const main = document.querySelector('main'); if (main) mutations.observe(main, { childList: true, subtree: true });
+    document.addEventListener('pointermove', move, { passive: true }); document.addEventListener('pointerleave', clear);
+    const change = () => { if (reduced.matches) clear(); };
+    reduced.addEventListener('change', change);
+    return () => { cancelAnimationFrame(frame); clear(); observer.disconnect(); mutations.disconnect(); document.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', clear); reduced.removeEventListener('change', change); elements.forEach(element => element.classList.remove('motion-ready', 'motion-entered')); };
+  }, [pathname]);
 }
