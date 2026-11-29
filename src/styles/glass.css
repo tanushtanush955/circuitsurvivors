@@ -8,7 +8,10 @@ html {
   --glass-night: oklch(0.145 0.038 265);
   --glass-copy: oklch(0.81 0.04 245);
   --glass-edge: color-mix(in oklch, var(--glass-frost) 27%, transparent);
-  --glass-surface: linear-gradient(135deg, color-mix(in oklch, var(--glass-blue) 17%, transparent), color-mix(in oklch, var(--glass-deep) 48%, transparent));
+  --glass-surface: linear-gradient(135deg, color-mix(in oklch, var(--glass-blue) 24%, transparent), color-mix(in oklch, var(--glass-deep) 64%, transparent));
+  --glass-trace: color-mix(in oklch, var(--glass-blue) 18%, transparent);
+  --glass-shine: color-mix(in oklch, var(--glass-frost) 22%, transparent);
+  --glass-bloom: 0 0 28px color-mix(in oklch, var(--glass-blue) 32%, transparent);
   --glass-active: linear-gradient(135deg, var(--glass-blue), var(--glass-electric) 65%, var(--glass-cobalt));
   --glass-shadow: inset 0 1px 0 color-mix(in oklch, var(--glass-frost) 25%, transparent), 0 12px 38px color-mix(in oklch, var(--glass-night) 60%, transparent);
 }
@@ -132,11 +135,9 @@ body .logo3d-sec .hero-x-tag { margin-inline: auto; }
 .core-controls button { color: var(--glass-frost); border: 1px solid var(--glass-edge); background: var(--glass-surface); }
 body .fx-ring { display: none; }
 .robotics-cursor { position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none; color: var(--glass-frost); opacity: 0; }
-.robotics-cursor svg { position: absolute; top: -8px; left: -8px; fill: var(--glass-deep); filter: drop-shadow(0 0 4px var(--glass-blue)); }
-.robotics-cursor span { position: absolute; width: 42px; height: 42px; top: -13px; left: -13px; border: 1px solid var(--glass-blue); clip-path: polygon(0 0,25% 0,25% 5%,5% 5%,5% 25%,0 25%,0 0,100% 0,100% 25%,95% 25%,95% 5%,75% 5%,75% 0,100% 0,100% 100%,75% 100%,75% 95%,95% 95%,95% 75%,100% 75%,100% 100%,0 100%,0 75%,5% 75%,5% 95%,25% 95%,25% 100%,0 100%); transition: transform .18s; }
+.robotics-cursor svg { position: absolute; width: 18px; height: 18px; top: -3px; left: -3px; fill: var(--glass-deep); filter: drop-shadow(0 0 2px var(--glass-blue)); }
 .robotics-cursor[data-visible="true"] { opacity: 1; }
 .robotics-cursor[data-active="true"] { color: var(--glass-blue); }
-.robotics-cursor[data-active="true"] span { transform: scale(1.25); }
 @media (pointer: fine) { body, body * { cursor: none !important; } }
 @media (pointer: coarse) { .robotics-cursor { display: none; } }
 @media (max-width: 767px) {
@@ -148,3 +149,39 @@ body .fx-ring { display: none; }
   body .hero-x-photo { opacity: .6; object-position: 60% center; }
   .core-canvas { height: 360px; }
 }
+
+/* Luminous editorial glass reference: fine circuitry, reflective edges and tactile depth. */
+body main > section { position: relative; isolation: isolate; }
+body main > section:not(.hero-x)::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(90deg, var(--glass-trace) 1px, transparent 1px), linear-gradient(var(--glass-trace) 1px, transparent 1px);
+  background-size: 120px 120px; opacity: .35; mask-image: linear-gradient(120deg, transparent 10%, var(--glass-frost) 55%, transparent 90%);
+  animation: circuit-flow 24s linear infinite;
+}
+body main > section:not(.hero-x)::before {
+  content: ''; position: absolute; top: 0; left: 8%; width: 28%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--glass-blue), var(--glass-frost), transparent); box-shadow: var(--glass-bloom);
+  animation: circuit-travel 9s ease-in-out infinite alternate;
+}
+body .hero-x-title { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; text-transform: none; font-size: 88px; }
+body .hero-x-photo { animation: cinematic-pan 20s ease-in-out infinite alternate !important; }
+body .hero-x-tag { color: var(--glass-frost); }
+body .hero-x-pill { border: 1px solid var(--glass-edge); background: var(--glass-surface); backdrop-filter: blur(18px); }
+body .hud-hero h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: 0; }
+body .hud-hero::before { opacity: .4; }
+body .card, body .spot { border-top-color: var(--glass-shine) !important; box-shadow: var(--glass-shadow), inset 0 0 32px color-mix(in oklch, var(--glass-blue) 8%, transparent); }
+body main :is(.card,.spot,figure) { transform-style: preserve-3d; transition: transform .25s ease-out, opacity .7s ease, border-color .25s, box-shadow .25s; }
+body main :is(.card,.spot,figure)[data-tilted="true"] { transform: perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(4px); }
+body main :is(.card,.spot)[data-tilted="true"] { border-color: var(--glass-blue) !important; box-shadow: var(--glass-shadow), var(--glass-bloom); background: radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,50%), color-mix(in oklch,var(--glass-blue) 26%,transparent),transparent 65%), var(--glass-surface) !important; }
+body main figure img { transition: filter .4s, transform .5s; }
+body main figure[data-tilted="true"] img { filter: saturate(1.12); }
+body .btn-primary { position: relative; overflow: hidden; box-shadow: var(--glass-shadow), var(--glass-bloom); }
+body .btn-primary::after { content: ''; pointer-events: none; position: absolute; inset: -100% -50%; background: linear-gradient(110deg,transparent 45%,var(--glass-shine) 50%,transparent 55%); animation: glass-sweep 7s ease-in-out infinite; }
+body main .motion-ready { opacity: .25; }
+body main .motion-ready.motion-entered { opacity: 1; }
+@keyframes circuit-flow { to { background-position: 120px 120px; } }
+@keyframes circuit-travel { to { left: 62%; width: 20%; } }
+@keyframes cinematic-pan { from { transform: scale(1); } to { transform: scale(1.06) translateX(-1%); } }
+@keyframes glass-sweep { 0%,65% { transform: translateX(-70%); } 95%,100% { transform: translateX(70%); } }
+@media (max-width: 767px) { body .hero-x-title { font-size: 54px; } body main > section:not(.hero-x)::after { background-size: 80px 80px; } }
+@media (prefers-reduced-motion: reduce) { body main .motion-ready { opacity: 1; } body main [data-tilted] { transform: none !important; } }
