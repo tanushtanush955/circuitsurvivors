@@ -3,6 +3,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
 import glassCSS from "../styles/glass.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
+import { Button } from "@/components/ui/button";
+import { Pause, Play, RotateCcw } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Circuit Survivors | NRL Team 157" }, { name: "description", content: "Circuit Survivors, NRL Team 157: seven students building, testing and competing in robotics." }, { property: "og:title", content: "Circuit Survivors | NRL Team 157" }, { property: "og:description", content: "Circuit Survivors, NRL Team 157: seven students building, testing and competing in robotics." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -30,18 +32,7 @@ function Index() {
               <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">The Circuit Survivors core</h2>
               <p className="mt-4 max-w-md leading-7 text-slate-300">Our emblem, rebuilt in 3D. Drag to spin it, move your mouse to tilt it, and point at it to power it up.</p>
             </div>
-            <div className="logo3d">
-              <div className="h-full w-full">
-                <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", pointerEvents: "auto", touchAction: "none" }}>
-                  <div style={{ width: "100%", height: "100%" }}>
-                    <picture style={{ display: "contents" }}>
-                      <source media="(max-width: 767px)" srcSet="/site-assets/0dcbafa4ac61f245.webp" />
-                      <img style={{ display: "block", width: "544px", height: "544px" }} width="544" height="544" src="/site-assets/54c3391a9f5aa3f1.webp" data-site-import-static-fallback="canvas" alt="" />
-                    </picture>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <InteractiveCore />
           </div>
         </section>
         <ImportedSectionWhoWeAre />
@@ -128,6 +119,110 @@ function ImportedHeader() {
       <div className={"absolute bottom-0 left-0 h-0.5 \x62g-gradient-to-r \x66rom-electric \x74o-sky2"} style={{ width: `${progress}%` }} />
     </header>
   );
+}
+
+function InteractiveCore() {
+  const mount = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
+  const reset = useRef<(() => void) | null>(null);
+  const [isPaused, setPaused] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const host = mount.current;
+    if (!host) return;
+    let disposed = false;
+    let cleanup = () => {};
+    async function start() {
+      const THREE = await import('three');
+      const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+      if (disposed || !host) return;
+      const styles = getComputedStyle(document.documentElement);
+      const token = (name: string) => new THREE.Color(styles.getPropertyValue(name).trim());
+      // CSS OKLCH is converted by the browser before reaching Three's color parser.
+      const resolved = (name: string) => {
+        const probe = document.createElement('span');
+        probe.style.color = `var(${name})`; host.append(probe);
+        const value = getComputedStyle(probe).color;
+        const ctx = document.createElement('canvas').getContext('2d');
+        if (!ctx) { probe.remove(); return token(name); }
+        ctx.fillStyle = value; ctx.fillRect(0, 0, 1, 1);
+        const pixels = ctx.getImageData(0, 0, 1, 1).data;
+        probe.remove();
+        return new THREE.Color((pixels[0] ?? 0) / 255, (pixels[1] ?? 0) / 255, (pixels[2] ?? 0) / 255).convertSRGBToLinear();
+      };
+      const blue = resolved('--glass-blue');
+      const frost = resolved('--glass-frost');
+      const deep = resolved('--glass-deep');
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.domElement.setAttribute('aria-label', 'Interactive Circuit Survivors 3D core');
+      host.append(renderer.domElement);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
+      camera.position.set(.5, .3, 7.2);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enablePan = false; controls.enableZoom = false; controls.enableDamping = true;
+      controls.saveState();
+      const core = new THREE.Group(); scene.add(core);
+      scene.add(new THREE.HemisphereLight(frost, deep, 2.2));
+      const light = new THREE.DirectionalLight(frost, 5); light.position.set(3, 4, 5); scene.add(light);
+      const fill = new THREE.PointLight(blue, 18); fill.position.set(-3, -1, 3); scene.add(fill);
+      const metal = new THREE.MeshStandardMaterial({ color: deep, metalness: .7, roughness: .28 });
+      const glow = new THREE.MeshStandardMaterial({ color: blue, emissive: blue, emissiveIntensity: 1.1, metalness: .25, roughness: .3 });
+      const wire = new THREE.MeshBasicMaterial({ color: frost, wireframe: true, transparent: true, opacity: .65 });
+      const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(1.2, 1), wire); core.add(sphere);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(.83, .83, .38, 64), metal);
+      body.rotation.x = Math.PI / 2; core.add(body);
+      const texture = await new THREE.TextureLoader().loadAsync('/site-assets/a6134a1affc6d492.jpg');
+      if (disposed) { texture.dispose(); renderer.dispose(); controls.dispose(); return; }
+      texture.colorSpace = THREE.SRGBColorSpace;
+      for (const direction of [1, -1]) {
+        const face = new THREE.Mesh(new THREE.CircleGeometry(.82, 64), new THREE.MeshStandardMaterial({ map: texture, roughness: .4, emissive: frost, emissiveMap: texture, emissiveIntensity: .3 }));
+        face.position.z = .2 * direction; if (direction < 0) face.rotation.y = Math.PI; core.add(face);
+      }
+      const rings: import('three').Mesh[] = [];
+      for (let i = 0; i < 3; i++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.48 + i * .18, i === 2 ? .018 : .035, 8, 100), glow);
+        ring.rotation.set(i * .55, i * .3, 0); rings.push(ring); core.add(ring);
+      }
+      for (let i = 0; i < 20; i++) {
+        const node = new THREE.Mesh(new THREE.BoxGeometry(.055, .16, .08), metal);
+        const angle = i * Math.PI / 10; node.position.set(Math.cos(angle) * 1.7, Math.sin(angle) * 1.7, 0); node.rotation.z = angle; core.add(node);
+      }
+      let powered = false, dragging = false, tiltX = 0, tiltY = 0;
+      const enter = () => { powered = true; };
+      const leave = () => { powered = false; tiltX = 0; tiltY = 0; };
+      const move = (event: PointerEvent) => { if (dragging || event.pointerType === 'touch') return; const bounds = host.getBoundingClientRect(); tiltX = ((event.clientY - bounds.top) / bounds.height - .5) * .25; tiltY = ((event.clientX - bounds.left) / bounds.width - .5) * .25; };
+      const down = () => { dragging = true; };
+      const up = () => { dragging = false; };
+      host.addEventListener('pointerenter', enter); host.addEventListener('pointerleave', leave);
+      host.addEventListener('pointermove', move);
+      controls.addEventListener('start', down); controls.addEventListener('end', up);
+      const resize = new ResizeObserver(() => { const { width, height } = host.getBoundingClientRect(); if (!width || !height) return; renderer.setSize(width, height); camera.aspect = width / height; camera.updateProjectionMatrix(); }); resize.observe(host);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const timer = new THREE.Timer();
+      reset.current = () => { controls.reset(); core.rotation.set(0, 0, 0); };
+      renderer.setAnimationLoop(() => {
+        timer.update();
+        const dt = Math.min(timer.getDelta(), .05);
+        if (!paused.current && !reduced && !dragging) { core.rotation.y += dt * .18; sphere.rotation.z += dt * .1; rings.forEach((ring, i) => { ring.rotation.x += dt * .12 * (i + 1); }); }
+        glow.emissiveIntensity += ((powered ? 2.4 : 1.1) - glow.emissiveIntensity) * Math.min(1, dt * 5);
+        core.rotation.x += (tiltX - core.rotation.x) * Math.min(1, dt * 4);
+        core.rotation.z += (tiltY - core.rotation.z) * Math.min(1, dt * 4);
+        controls.update(); renderer.render(scene, camera); host.dataset['sceneReady'] = 'true';
+      });
+      cleanup = () => { resize.disconnect(); renderer.setAnimationLoop(null); timer.dispose(); controls.dispose(); host.removeEventListener('pointerenter', enter); host.removeEventListener('pointerleave', leave); host.removeEventListener('pointermove', move); scene.traverse(object => { if (object instanceof THREE.Mesh) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach(material => material.dispose()); } }); texture.dispose(); renderer.dispose(); renderer.domElement.remove(); reset.current = null; };
+    }
+    void start().catch(() => { if (!disposed) setFailed(true); });
+    return () => { disposed = true; cleanup(); };
+  }, []);
+  return <div className="core-experience">
+    <div className="core-canvas" ref={mount} role="img" aria-label="Circuit Survivors core, draggable 3D emblem">{failed && <img src="/site-assets/54c3391a9f5aa3f1.webp" alt="Circuit Survivors core" />}</div>
+    <div className="core-controls">
+      <Button variant="ghost" size="icon" title={isPaused ? 'Resume rotation' : 'Pause rotation'} aria-label={isPaused ? 'Resume rotation' : 'Pause rotation'} aria-pressed={isPaused} onClick={() => { paused.current = !paused.current; setPaused(paused.current); }}>{isPaused ? <Play /> : <Pause />}</Button>
+      <Button variant="ghost" size="icon" title="Reset core view" aria-label="Reset core view" onClick={() => reset.current?.()}><RotateCcw /></Button>
+    </div>
+  </div>;
 }
 
 function ImportedSectionCircuitSurvivors() {

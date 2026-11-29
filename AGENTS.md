@@ -33,3 +33,5 @@ use the editor.
 - Keep imported page markup and interaction repairs inside their route files, retaining captured CSS and local assets, to preserve source structure and cascade.
 
 - Apply the user-directed glass theme through a separate shared stylesheet after captured page styles so imported structure stays intact.
+- Keep the core's Three.js renderer inside the imported home route with dynamic imports in an effect, disposal on unmount, and ResizeObserver sizing; this preserves SSR and captured structure.
+- Mount the app-only robotics cursor in the shared root, disabling it on coarse pointers; this keeps it consistent across retained pages and dialogs.
