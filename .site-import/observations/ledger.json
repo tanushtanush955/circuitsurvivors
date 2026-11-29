@@ -1,0 +1,326 @@
+[
+  {
+    "route": "/",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "desktop navigation visible",
+    "expected": "desktop navigation visible",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-home-1280.png"
+  },
+  {
+    "route": "/",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "prototype stages switch",
+    "expected": "prototype stages switch",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-home-1280.png"
+  },
+  {
+    "route": "/",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "photo popup opens and closes",
+    "expected": "photo popup opens and closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-home-1280.png"
+  },
+  {
+    "route": "/team",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "desktop navigation visible",
+    "expected": "desktop navigation visible",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-team-1280.png"
+  },
+  {
+    "route": "/team",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "carousel, profile and next profile work",
+    "expected": "carousel, profile and next profile work",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-team-1280.png"
+  },
+  {
+    "route": "/team",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "team lane filtering",
+    "expected": "team lane filtering",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-team-1280.png"
+  },
+  {
+    "route": "/robot",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "desktop navigation visible",
+    "expected": "desktop navigation visible",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-robot-1280.png"
+  },
+  {
+    "route": "/robot",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "prototype stages switch",
+    "expected": "prototype stages switch",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-robot-1280.png"
+  },
+  {
+    "route": "/robot",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "robot features, subsystem tabs and accordion",
+    "expected": "robot features, subsystem tabs and accordion",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-robot-1280.png"
+  },
+  {
+    "route": "/robot",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "photo popup opens and closes",
+    "expected": "photo popup opens and closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-robot-1280.png"
+  },
+  {
+    "route": "/drive-lab",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "desktop navigation visible",
+    "expected": "desktop navigation visible",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-drive-lab-1280.png"
+  },
+  {
+    "route": "/drive-lab",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "drive motion, servo presets, stop, reset and live output",
+    "expected": "drive motion, servo presets, stop, reset and live output",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-drive-lab-1280.png"
+  },
+  {
+    "route": "/drive-lab",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "photo popup opens and closes",
+    "expected": "photo popup opens and closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-drive-lab-1280.png"
+  },
+  {
+    "route": "/strategy",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "desktop navigation visible",
+    "expected": "desktop navigation visible",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-strategy-1280.png"
+  },
+  {
+    "route": "/strategy",
+    "viewport": 1280,
+    "scroll_container": "window",
+    "trigger": "cycle, calculator and checklist",
+    "expected": "cycle, calculator and checklist",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-strategy-1280.png"
+  },
+  {
+    "route": "/",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "phone menu opens and Escape closes",
+    "expected": "phone menu opens and Escape closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-home-390.png"
+  },
+  {
+    "route": "/",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "prototype stages switch",
+    "expected": "prototype stages switch",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-home-390.png"
+  },
+  {
+    "route": "/",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "photo popup opens and closes",
+    "expected": "photo popup opens and closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-home-390.png"
+  },
+  {
+    "route": "/team",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "phone menu opens and Escape closes",
+    "expected": "phone menu opens and Escape closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-team-390.png"
+  },
+  {
+    "route": "/team",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "carousel, profile and next profile work",
+    "expected": "carousel, profile and next profile work",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-team-390.png"
+  },
+  {
+    "route": "/team",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "team lane filtering",
+    "expected": "team lane filtering",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-team-390.png"
+  },
+  {
+    "route": "/robot",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "phone menu opens and Escape closes",
+    "expected": "phone menu opens and Escape closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-robot-390.png"
+  },
+  {
+    "route": "/robot",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "prototype stages switch",
+    "expected": "prototype stages switch",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-robot-390.png"
+  },
+  {
+    "route": "/robot",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "robot features, subsystem tabs and accordion",
+    "expected": "robot features, subsystem tabs and accordion",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-robot-390.png"
+  },
+  {
+    "route": "/robot",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "photo popup opens and closes",
+    "expected": "photo popup opens and closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-robot-390.png"
+  },
+  {
+    "route": "/drive-lab",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "phone menu opens and Escape closes",
+    "expected": "phone menu opens and Escape closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-drive-lab-390.png"
+  },
+  {
+    "route": "/drive-lab",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "drive motion, servo presets, stop, reset and live output",
+    "expected": "drive motion, servo presets, stop, reset and live output",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-drive-lab-390.png"
+  },
+  {
+    "route": "/drive-lab",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "photo popup opens and closes",
+    "expected": "photo popup opens and closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-drive-lab-390.png"
+  },
+  {
+    "route": "/strategy",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "phone menu opens and Escape closes",
+    "expected": "phone menu opens and Escape closes",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-strategy-390.png"
+  },
+  {
+    "route": "/strategy",
+    "viewport": 390,
+    "scroll_container": "window",
+    "trigger": "cycle, calculator and checklist",
+    "expected": "cycle, calculator and checklist",
+    "observed": "Verified through the preview UI",
+    "status": "passed",
+    "evidence": "verified-top-strategy-390.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop and phone",
+    "trigger": "3D core drag and rotation",
+    "status": "static fallback",
+    "observed": "Responsive captured still image, not interactive canvas"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop and phone",
+    "trigger": "boot sequence, hero scroll and text scramble",
+    "status": "partial",
+    "observed": "Settled hero preserved; introductory boot and source scroll/text motion not reproduced"
+  },
+  {
+    "route": "/portfolio",
+    "status": "not imported",
+    "observed": "Same-origin destination retained"
+  },
+  {
+    "route": "/glossary",
+    "status": "not imported",
+    "observed": "Same-origin destination retained"
+  }
+]

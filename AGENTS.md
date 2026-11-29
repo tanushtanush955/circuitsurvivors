@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported website
+- Keep imported page markup and interaction repairs inside their route files, retaining captured CSS and local assets, to preserve source structure and cascade.
