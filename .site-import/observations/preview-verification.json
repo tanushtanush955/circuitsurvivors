@@ -1,0 +1,162 @@
+[
+  {
+    "route": "/",
+    "viewport": 1280,
+    "checks": [
+      "desktop navigation visible",
+      "prototype stages switch",
+      "photo popup opens and closes"
+    ],
+    "bounds": {
+      "y": 5189,
+      "height": 6989,
+      "width": 1280
+    },
+    "broken": [],
+    "errors": []
+  },
+  {
+    "route": "/team",
+    "viewport": 1280,
+    "checks": [
+      "desktop navigation visible",
+      "carousel, profile and next profile work",
+      "team lane filtering"
+    ],
+    "bounds": {
+      "y": 3972,
+      "height": 5772,
+      "width": 1280
+    },
+    "broken": [],
+    "errors": []
+  },
+  {
+    "route": "/robot",
+    "viewport": 1280,
+    "checks": [
+      "desktop navigation visible",
+      "prototype stages switch",
+      "robot features, subsystem tabs and accordion",
+      "photo popup opens and closes"
+    ],
+    "bounds": {
+      "y": 5566,
+      "height": 7366,
+      "width": 1280
+    },
+    "broken": [],
+    "errors": []
+  },
+  {
+    "route": "/drive-lab",
+    "viewport": 1280,
+    "checks": [
+      "desktop navigation visible",
+      "drive motion, servo presets, stop, reset and live output",
+      "photo popup opens and closes"
+    ],
+    "bounds": {
+      "y": 743,
+      "height": 2543,
+      "width": 1280
+    },
+    "broken": [],
+    "errors": []
+  },
+  {
+    "route": "/strategy",
+    "viewport": 1280,
+    "checks": [
+      "desktop navigation visible",
+      "cycle, calculator and checklist"
+    ],
+    "bounds": {
+      "y": 3264,
+      "height": 5064,
+      "width": 1280
+    },
+    "broken": [],
+    "errors": []
+  },
+  {
+    "route": "/",
+    "viewport": 390,
+    "checks": [
+      "phone menu opens and Escape closes",
+      "prototype stages switch",
+      "photo popup opens and closes"
+    ],
+    "bounds": {
+      "y": 8899,
+      "height": 9743,
+      "width": 390
+    },
+    "broken": [],
+    "errors": []
+  },
+  {
+    "route": "/team",
+    "viewport": 390,
+    "checks": [
+      "phone menu opens and Escape closes",
+      "carousel, profile and next profile work",
+      "team lane filtering"
+    ],
+    "bounds": {
+      "y": 10988,
+      "height": 11832,
+      "width": 390
+    },
+    "broken": [],
+    "errors": []
+  },
+  {
+    "route": "/robot",
+    "viewport": 390,
+    "checks": [
+      "phone menu opens and Escape closes",
+      "prototype stages switch",
+      "robot features, subsystem tabs and accordion",
+      "photo popup opens and closes"
+    ],
+    "bounds": {
+      "y": 11504,
+      "height": 12348,
+      "width": 390
+    },
+    "broken": [],
+    "errors": []
+  },
+  {
+    "route": "/drive-lab",
+    "viewport": 390,
+    "checks": [
+      "phone menu opens and Escape closes",
+      "drive motion, servo presets, stop, reset and live output",
+      "photo popup opens and closes"
+    ],
+    "bounds": {
+      "y": 3274,
+      "height": 4118,
+      "width": 390
+    },
+    "broken": [],
+    "errors": []
+  },
+  {
+    "route": "/strategy",
+    "viewport": 390,
+    "checks": [
+      "phone menu opens and Escape closes",
+      "cycle, calculator and checklist"
+    ],
+    "bounds": {
+      "y": 8395,
+      "height": 9239,
+      "width": 390
+    },
+    "broken": [],
+    "errors": []
+  }
+]
