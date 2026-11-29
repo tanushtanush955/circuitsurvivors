@@ -98,6 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;900&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -139,6 +140,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <NodeBackground />
       <RoboticsCursor />
     </QueryClientProvider>
   );
@@ -159,6 +161,38 @@ function RoboticsCursor() {
     return () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); };
   }, []);
   return <div ref={cursor} className="robotics-cursor" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M16 2v4M5 11H2v12h3M27 11h3v12h-3"/><rect x="6" y="8" width="20" height="18" rx="4"/><path d="M11 21h10M11 14v3M21 14v3"/><circle cx="16" cy="2" r="1"/></svg></div>;
+}
+
+function NodeBackground() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const element = canvas.current; if (!element) return;
+    const ctx = element.getContext('2d'); if (!ctx) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0, width = 0, height = 0, previous = 0;
+    const pointer = { x: -1000, y: -1000 };
+    let nodes: { x: number; y: number; vx: number; vy: number }[] = [];
+    const color = () => getComputedStyle(document.documentElement).getPropertyValue('--glass-blue').trim();
+    const draw = (now: number) => {
+      const dt = previous ? Math.min((now - previous) / 1000, .05) : 0; previous = now;
+      ctx.clearRect(0, 0, width, height); ctx.fillStyle = color(); ctx.strokeStyle = color();
+      nodes.forEach((node, index) => {
+        if (!reduced.matches) { node.x += node.vx * dt; node.y += node.vy * dt; if (node.x < 0 || node.x > width) node.vx *= -1; if (node.y < 0 || node.y > height) node.vy *= -1; }
+        ctx.globalAlpha = .65; ctx.beginPath(); ctx.arc(node.x, node.y, 2, 0, Math.PI * 2); ctx.fill();
+        nodes.slice(index + 1).forEach(other => { const distance = Math.hypot(node.x - other.x, node.y - other.y); if (distance > 160) return; ctx.globalAlpha = (1 - distance / 160) * .28; ctx.beginPath(); ctx.moveTo(node.x,node.y); ctx.lineTo(other.x,other.y); ctx.stroke(); });
+        const distance = Math.hypot(node.x - pointer.x, node.y - pointer.y);
+        if (distance < 180) { ctx.globalAlpha = (1 - distance / 180) * .6; ctx.beginPath(); ctx.moveTo(node.x,node.y); ctx.lineTo(pointer.x,pointer.y); ctx.stroke(); }
+      });
+      ctx.globalAlpha = 1;
+      if (!reduced.matches) frame = requestAnimationFrame(draw);
+    };
+    const resize = () => { cancelAnimationFrame(frame); width = window.innerWidth; height = window.innerHeight; const dpr = Math.min(devicePixelRatio, 1.5); element.width = width * dpr; element.height = height * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); nodes = Array.from({ length: Math.min(65, Math.floor(width * height / 14000)) }, () => ({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - .5) * 16, vy: (Math.random() - .5) * 16 })); previous = 0; draw(performance.now()); };
+    const move = (event: PointerEvent) => { pointer.x = event.clientX; pointer.y = event.clientY; };
+    const leave = () => { pointer.x = -1000; pointer.y = -1000; };
+    resize(); window.addEventListener('resize', resize); reduced.addEventListener('change', resize); document.addEventListener('pointermove', move, { passive: true }); document.addEventListener('pointerleave', leave);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('resize', resize); reduced.removeEventListener('change', resize); document.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); };
+  }, []);
+  return <canvas ref={canvas} className="node-background" aria-hidden="true" />;
 }
 
 function useWebsiteMotion() {

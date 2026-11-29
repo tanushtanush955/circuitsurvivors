@@ -185,3 +185,24 @@ body main .motion-ready.motion-entered { opacity: 1; }
 @keyframes glass-sweep { 0%,65% { transform: translateX(-70%); } 95%,100% { transform: translateX(70%); } }
 @media (max-width: 767px) { body .hero-x-title { font-size: 54px; } body main > section:not(.hero-x)::after { background-size: 80px 80px; } }
 @media (prefers-reduced-motion: reduce) { body main .motion-ready { opacity: 1; } body main [data-tilted] { transform: none !important; } }
+.node-background { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+body main > section > .wrap { position: relative; z-index: 3; }
+body main > section:not(.hero-x)::after { display: none; }
+.robot-arena { aspect-ratio: 4/3; background: var(--glass-night); border: 1px solid var(--glass-edge); border-radius: 8px; }
+.robot-arena > line { display: none; }
+.robot-arena .arena-grid { stroke: var(--glass-trace); stroke-width: .5; }
+.arena-wall { fill: none; stroke: var(--glass-blue); stroke-width: 2; }
+.arena-start { fill: var(--glass-deep); stroke: var(--glass-edge); }
+.arena-target { fill: var(--glass-deep); stroke: var(--glass-frost); stroke-width: 2; stroke-dasharray: 4 4; }
+.arena-target.is-delivered { fill: var(--glass-electric); stroke-dasharray: none; }
+.arena-label { fill: var(--glass-copy); font-size: 9px; font-family: monospace; }
+.arena-peg { fill: var(--glass-blue); stroke: var(--glass-frost); stroke-width: 1; }
+.arena-peg .peg-top { fill: var(--glass-frost); }
+.arena-peg .peg-shadow { fill: var(--glass-deep); stroke: none; }
+.arena-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.arena-score { color: var(--glass-frost); font: 12px monospace; }
+.arena-status { margin-top: 12px; min-height: 24px; color: var(--glass-frost); font-family: monospace; }
+.arena-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.arena-drive-pad { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.arena-drive-pad button { width: 100%; height: 52px; touch-action: none; }
+body :is(h1,h2,h3,h4,h5,h6), body .hero-x-title, body .hud-hero h1 { font-family: 'Roboto', sans-serif !important; letter-spacing: 0; }
