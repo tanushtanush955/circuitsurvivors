@@ -1,7 +1,7 @@
 # Website import
-- [ ] Refresh presentation using the Pinterest reference while preserving content and palette.
-- [ ] Replace the static core with an interactive 3D emblem.
-- [ ] Add an app-only robotics cursor and verify desktop/mobile rendering.
+- [x] Refresh presentation using the Pinterest reference while preserving content and palette.
+- [x] Replace the static core with an interactive 3D emblem.
+- [x] Add an app-only robotics cursor and verify desktop/mobile rendering.
 - [x] Apply the supplied blue glass design while preserving other page content.
 - [x] Remove Portfolio and Glossary navigation and homepage entry.
 - [x] Rename Khush’s category to Mission Operations.

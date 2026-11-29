@@ -189,24 +189,29 @@ function InteractiveCore() {
         const node = new THREE.Mesh(new THREE.BoxGeometry(.055, .16, .08), metal);
         const angle = i * Math.PI / 10; node.position.set(Math.cos(angle) * 1.7, Math.sin(angle) * 1.7, 0); node.rotation.z = angle; core.add(node);
       }
-      let powered = false, dragging = false;
+      let powered = false, dragging = false, tiltX = 0, tiltY = 0;
       const enter = () => { powered = true; };
-      const leave = () => { powered = false; };
+      const leave = () => { powered = false; tiltX = 0; tiltY = 0; };
+      const move = (event: PointerEvent) => { if (dragging || event.pointerType === 'touch') return; const bounds = host.getBoundingClientRect(); tiltX = ((event.clientY - bounds.top) / bounds.height - .5) * .25; tiltY = ((event.clientX - bounds.left) / bounds.width - .5) * .25; };
       const down = () => { dragging = true; };
       const up = () => { dragging = false; };
       host.addEventListener('pointerenter', enter); host.addEventListener('pointerleave', leave);
+      host.addEventListener('pointermove', move);
       controls.addEventListener('start', down); controls.addEventListener('end', up);
       const resize = new ResizeObserver(() => { const { width, height } = host.getBoundingClientRect(); if (!width || !height) return; renderer.setSize(width, height); camera.aspect = width / height; camera.updateProjectionMatrix(); }); resize.observe(host);
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const clock = new THREE.Clock();
+      const timer = new THREE.Timer();
       reset.current = () => { controls.reset(); core.rotation.set(0, 0, 0); };
       renderer.setAnimationLoop(() => {
-        const dt = Math.min(clock.getDelta(), .05);
+        timer.update();
+        const dt = Math.min(timer.getDelta(), .05);
         if (!paused.current && !reduced && !dragging) { core.rotation.y += dt * .18; sphere.rotation.z += dt * .1; rings.forEach((ring, i) => { ring.rotation.x += dt * .12 * (i + 1); }); }
         glow.emissiveIntensity += ((powered ? 2.4 : 1.1) - glow.emissiveIntensity) * Math.min(1, dt * 5);
+        core.rotation.x += (tiltX - core.rotation.x) * Math.min(1, dt * 4);
+        core.rotation.z += (tiltY - core.rotation.z) * Math.min(1, dt * 4);
         controls.update(); renderer.render(scene, camera); host.dataset['sceneReady'] = 'true';
       });
-      cleanup = () => { resize.disconnect(); renderer.setAnimationLoop(null); controls.dispose(); host.removeEventListener('pointerenter', enter); host.removeEventListener('pointerleave', leave); scene.traverse(object => { if (object instanceof THREE.Mesh) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach(material => material.dispose()); } }); texture.dispose(); renderer.dispose(); renderer.domElement.remove(); reset.current = null; };
+      cleanup = () => { resize.disconnect(); renderer.setAnimationLoop(null); timer.dispose(); controls.dispose(); host.removeEventListener('pointerenter', enter); host.removeEventListener('pointerleave', leave); host.removeEventListener('pointermove', move); scene.traverse(object => { if (object instanceof THREE.Mesh) { object.geometry.dispose(); const materials = Array.isArray(object.material) ? object.material : [object.material]; materials.forEach(material => material.dispose()); } }); texture.dispose(); renderer.dispose(); renderer.domElement.remove(); reset.current = null; };
     }
     void start().catch(() => { if (!disposed) setFailed(true); });
     return () => { disposed = true; cleanup(); };
