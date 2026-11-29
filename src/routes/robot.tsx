@@ -84,7 +84,7 @@ function ImportedHeader() {
           </svg>
         </button>
       </div>
-      {open && (<nav aria-label={"Mobile"} className={"lg:hidden wrap pb-4"}></nav>)}
+      {open && (<nav aria-label="Mobile" className="mobile-glass-nav wrap pb-4"><a className="mobile-glass-link" href="/" onClick={() => setOpen(false)}>Home</a><a className="mobile-glass-link" href="/team" onClick={() => setOpen(false)}>Team</a><a className="mobile-glass-link" href="/robot" onClick={() => setOpen(false)}>Robot</a><a className="mobile-glass-link" href="/drive-lab" onClick={() => setOpen(false)}>Drive Lab</a><a className="mobile-glass-link" href="/strategy" onClick={() => setOpen(false)}>Strategy</a></nav>)}
       <div className={"absolute bottom-0 left-0 h-0.5 \x62g-gradient-to-r \x66rom-electric \x74o-sky2"} style={{ width: `${progress}%` }} />
     </header>
   );
