@@ -274,9 +274,14 @@
 :root {
   --import-overlay: oklch(0.1 0.025 265 / 0.8);
   --import-panel: oklch(1 0 0);
+  --import-ink: oklch(0.27 0.035 265);
+  --import-copy: oklch(0.47 0.035 265);
 }
 .import-overlay { position: fixed; inset: 0; z-index: 60; background: var(--import-overlay); backdrop-filter: blur(4px); }
-.import-dialog { position: fixed; z-index: 61; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 2rem); max-width: 48rem; max-height: 90vh; overflow: auto; border-radius: 1rem; background: var(--import-panel); }
+.import-dialog { position: fixed; z-index: 61; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 2rem); max-width: 48rem; max-height: 90vh; overflow: auto; border-radius: 1rem; background: var(--import-panel); color: var(--import-ink); }
+.import-dialog p, .import-dialog li { color: var(--import-copy); }
+.import-dialog .bg-deep p { color: var(--color-sky2); }
+.import-dialog .btn-light { background: var(--color-ice); color: var(--import-ink); }
 .import-close { position: absolute; right: .75rem; top: .75rem; z-index: 10; background: var(--color-navy); color: var(--color-paper); border-radius: 50%; width: 2rem; height: 2rem; font-size: 1.5rem; cursor: pointer; }
 .import-full-photo { width: 100%; max-height: 75vh; object-fit: contain; background: var(--color-navy); }
 .import-member-dot { width: .5rem; height: .5rem; border-radius: 99px; background: var(--color-paper); opacity: .25; cursor: pointer; }
