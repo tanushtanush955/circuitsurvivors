@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
+import glassCSS from "../styles/glass.css?raw";
 import capturedCSS from "../styles/pages/drive-lab.css?raw";
 
 export const Route = createFileRoute("/drive-lab")({
@@ -14,6 +15,7 @@ function Index() {
   return (
     <>
       <style>{capturedCSS}</style>
+      <style>{glassCSS}</style>
       <ImportedHeader />
       <main onClick={(event) => {
  const target = event.target; if (!(target instanceof Element)) return;
@@ -65,8 +67,6 @@ function ImportedHeader() {
           <a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white \x68over:\x62g-white/\x35"} href="/robot">Robot</a>
           <a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-white \x62g-white/\x310"} aria-current="page" href="/drive-lab">Drive Lab<span className={"absolute \x69nset-x-3 -bottom-px h-0.5 bg-sky2"} /></a>
           <a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white \x68over:\x62g-white/\x35"} href="/strategy">Strategy</a>
-          <a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white \x68over:\x62g-white/\x35"} href="/portfolio">Portfolio</a>
-          <a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white \x68over:\x62g-white/\x35"} href="/glossary">Glossary</a>
         </nav>
         <button className={"\x6cg:\x68idden text-white p-2 cursor-pointer"} ref={trigger} onClick={() => setOpen(value => !value)} aria-expanded={open} aria-label="Toggle menu">
           <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg">
@@ -76,7 +76,7 @@ function ImportedHeader() {
           </svg>
         </button>
       </div>
-      {open && (<nav aria-label={"Mobile"} className={"lg:hidden wrap pb-4"}><a aria-current={"page"} className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-white bg-white/10 block py-3 active"} href={"/"} onClick={() => setOpen(false)}>{"Home"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/team"} onClick={() => setOpen(false)}>{"Team"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/robot"} onClick={() => setOpen(false)}>{"Robot"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/drive-lab"} onClick={() => setOpen(false)}>{"Drive Lab"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/strategy"} onClick={() => setOpen(false)}>{"Strategy"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/portfolio"} onClick={() => setOpen(false)}>{"Portfolio"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/glossary"} onClick={() => setOpen(false)}>{"Glossary"}</a></nav>)}
+      {open && (<nav aria-label="Mobile" className="mobile-glass-nav wrap pb-4"><a className="mobile-glass-link" href="/" onClick={() => setOpen(false)}>Home</a><a className="mobile-glass-link" href="/team" onClick={() => setOpen(false)}>Team</a><a className="mobile-glass-link" href="/robot" onClick={() => setOpen(false)}>Robot</a><a className="mobile-glass-link" href="/drive-lab" onClick={() => setOpen(false)}>Drive Lab</a><a className="mobile-glass-link" href="/strategy" onClick={() => setOpen(false)}>Strategy</a></nav>)}
       <div className={"absolute bottom-0 left-0 h-0.5 \x62g-gradient-to-r \x66rom-electric \x74o-sky2"} style={{ width: `${progress}%` }} />
     </header>
   );
@@ -309,12 +309,6 @@ function ImportedFooterExplore() {
             </li>
             <li>
               <a className="hover:text-sky2" href="/strategy">Strategy</a>
-            </li>
-            <li>
-              <a className="hover:text-sky2" href="/portfolio">Portfolio</a>
-            </li>
-            <li>
-              <a className="hover:text-sky2" href="/glossary">Glossary</a>
             </li>
           </ul>
         </div>

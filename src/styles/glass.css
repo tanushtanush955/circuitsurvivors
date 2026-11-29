@@ -1,0 +1,110 @@
+/* User-specified blue glass identity; retain imported layout and content. */
+html {
+  --glass-deep: oklch(0.253258 0.120862 263.8628);
+  --glass-cobalt: oklch(0.386978 0.209077 264.9476);
+  --glass-electric: oklch(0.526773 0.257937 264.3920);
+  --glass-blue: oklch(0.623898 0.197892 260.0872);
+  --glass-frost: oklch(0.918511 0.041794 237.1368);
+  --glass-night: oklch(0.145 0.038 265);
+  --glass-copy: oklch(0.81 0.04 245);
+  --glass-edge: color-mix(in oklch, var(--glass-frost) 27%, transparent);
+  --glass-surface: linear-gradient(135deg, color-mix(in oklch, var(--glass-blue) 17%, transparent), color-mix(in oklch, var(--glass-deep) 48%, transparent));
+  --glass-active: linear-gradient(135deg, var(--glass-blue), var(--glass-electric) 65%, var(--glass-cobalt));
+  --glass-shadow: inset 0 1px 0 color-mix(in oklch, var(--glass-frost) 25%, transparent), 0 12px 38px color-mix(in oklch, var(--glass-night) 60%, transparent);
+}
+html body {
+  --color-electric: var(--glass-electric);
+  --color-royal: var(--glass-cobalt);
+  --color-sky2: var(--glass-blue);
+  --color-glow: var(--glass-frost);
+  --color-navy: var(--glass-deep);
+  --color-deep: var(--glass-night);
+  --color-paper: var(--glass-night);
+  --color-ice: color-mix(in oklch, var(--glass-deep) 45%, var(--glass-night));
+  --color-ink: var(--glass-frost);
+  --color-muted: var(--glass-copy);
+  --color-surface: var(--glass-deep);
+  --color-line: var(--glass-edge);
+  --import-panel: var(--glass-deep);
+  --import-ink: var(--glass-frost);
+  --import-copy: var(--glass-copy);
+  --background: var(--glass-night);
+  --foreground: var(--glass-frost);
+  --primary: var(--glass-electric);
+  --primary-foreground: var(--glass-frost);
+  --border: var(--glass-edge);
+  color: var(--glass-frost);
+  background: var(--glass-night);
+}
+body > header, body header.sticky {
+  background: color-mix(in oklch, var(--glass-deep) 62%, transparent) !important;
+  backdrop-filter: blur(24px) saturate(150%);
+  border-color: var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow);
+}
+body header nav a { transition: background .25s, box-shadow .25s, color .25s; }
+body header nav a:hover, body header nav a[aria-current="page"] { background: var(--glass-surface); box-shadow: inset 0 1px 0 var(--glass-edge); color: var(--glass-frost); }
+.mobile-glass-link { display: block; padding: .75rem; color: var(--glass-copy); border-radius: 8px; }
+@media (min-width: 1024px) { .mobile-glass-nav { display: none; } }
+body main > section:not(.hero-x):not(.hud-hero) {
+  background: linear-gradient(115deg, color-mix(in oklch, var(--glass-deep) 30%, transparent), transparent 65%), var(--glass-night) !important;
+  border-bottom: 1px solid color-mix(in oklch, var(--glass-edge) 40%, transparent);
+}
+body main > section:nth-of-type(even):not(.hero-x):not(.hud-hero) { background: linear-gradient(125deg, var(--glass-night), color-mix(in oklch, var(--glass-deep) 40%, var(--glass-night))) !important; }
+body .hud-hero { background: linear-gradient(120deg, var(--glass-deep), var(--glass-night)) !important; }
+body .hud-hero::before { opacity: .18; }
+body .card, body .spot, body [aria-label="Drive simulator"] .wrap > div,
+body main .grid > div.rounded-2xl {
+  background: var(--glass-surface) !important;
+  border: 1px solid var(--glass-edge) !important;
+  border-radius: 8px;
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: var(--glass-shadow);
+}
+body .card { transition: border-color .25s, box-shadow .25s, transform .25s; }
+body .card:hover { border-color: var(--glass-blue) !important; box-shadow: var(--glass-shadow), 0 0 24px color-mix(in oklch, var(--glass-electric) 17%, transparent); }
+body .card::before, body .card::after { border-color: var(--glass-blue); }
+body main :is(p,li,td,label).text-slate-600, body main .text-muted, body footer { color: var(--glass-copy) !important; }
+body main :is(h1,h2,h3,h4,strong) { color: var(--glass-frost); }
+body .btn, body main button[role="tab"], body main button[aria-pressed]:not(.import-member-dot) {
+  border: 1px solid var(--glass-edge);
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  transition: transform .2s, box-shadow .2s, border-color .2s, background .2s;
+}
+body .btn-primary, body main button[aria-selected="true"], body main button[aria-pressed="true"]:not(.import-member-dot) {
+  background: var(--glass-active) !important;
+  color: var(--glass-frost) !important;
+  border-color: var(--glass-blue) !important;
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 20px color-mix(in oklch, var(--glass-electric) 40%, transparent);
+  animation: none;
+}
+body .btn-light, body .btn-ghost, body main button[aria-selected="false"], body main button[aria-pressed="false"]:not(.import-member-dot) {
+  background: var(--glass-surface) !important;
+  color: var(--glass-frost) !important;
+  border-color: var(--glass-edge) !important;
+}
+body .btn:hover, body main button[role="tab"]:hover { border-color: var(--glass-blue) !important; box-shadow: 0 0 18px color-mix(in oklch, var(--glass-blue) 30%, transparent); }
+body button:active, body .btn:active { transform: translateY(1px) scale(.98); }
+body :is(button,a,input,summary):focus-visible { outline: 2px solid var(--glass-frost); outline-offset: 4px; }
+body main input[type="number"] { color: var(--glass-frost); background: color-mix(in oklch, var(--glass-deep) 70%, transparent); border-color: var(--glass-edge); }
+body main input { accent-color: var(--glass-blue); }
+body .import-dialog { background: var(--glass-surface); border: 1px solid var(--glass-edge); backdrop-filter: blur(32px); box-shadow: var(--glass-shadow); border-radius: 8px; }
+body .import-dialog h2, body .import-dialog h4 { color: var(--glass-frost); }
+body .import-dialog p, body .import-dialog li { color: var(--glass-copy) !important; }
+body .import-close { background: var(--glass-deep); color: var(--glass-frost); }
+body .import-full-photo { background: var(--glass-night); }
+body footer { background: color-mix(in oklch, var(--glass-deep) 30%, var(--glass-night)) !important; }
+body .hero-x-pill { background: var(--glass-active); box-shadow: 0 0 18px color-mix(in oklch, var(--glass-blue) 45%, transparent); }
+body .hero-x-wave { filter: hue-rotate(-8deg); }
+body .spot-haze { background: linear-gradient(125deg, transparent, color-mix(in oklch, var(--glass-blue) 15%, transparent)); }
+body main button[aria-label^="Enlarge:"] { border-color: var(--glass-edge); border-radius: 8px; }
+body main button[aria-label^="Enlarge:"]:hover { box-shadow: 0 0 24px color-mix(in oklch, var(--glass-blue) 25%, transparent); }
+.robot-photo { object-fit: contain !important; background: var(--glass-night); }
+.photo-zoom-view { overflow: auto; max-height: 75vh; }
+.photo-zoom-view.is-zoomed .import-full-photo { width: 175%; max-width: none; max-height: none; }
+body .robot-marker { box-shadow: 0 0 0 5px color-mix(in oklch, var(--glass-blue) 25%, transparent), 0 0 16px var(--glass-blue); }
+body .import-member-dot { background: var(--glass-frost); }
+body main [role="tabpanel"] { animation: glass-reveal .35s ease-out; }
+@keyframes glass-reveal { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { body *, body *::before, body *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

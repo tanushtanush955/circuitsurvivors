@@ -31,3 +31,5 @@ use the editor.
 
 ## Imported website
 - Keep imported page markup and interaction repairs inside their route files, retaining captured CSS and local assets, to preserve source structure and cascade.
+
+- Apply the user-directed glass theme through a separate shared stylesheet after captured page styles so imported structure stays intact.
