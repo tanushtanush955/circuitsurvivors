@@ -3,6 +3,9 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
 import glassCSS from "../styles/glass.css?raw";
 import capturedCSS from "../styles/pages/drive-lab.css?raw";
+import { Button } from '@/components/ui/button';
+import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Hand, Unplug } from 'lucide-react';
+import { createArena, stepArena, pickUpPeg, releasePeg } from '@/lib/robot-arena';
 
 export const Route = createFileRoute("/drive-lab")({
   head: () => ({ meta: [{ title: "Drive Lab | Circuit Survivors | NRL Team 157" }, { name: "description", content: "Try Team 157’s robot control map with the interactive Drive Lab simulator." }, { property: "og:title", content: "Drive Lab | Circuit Survivors | NRL Team 157" }, { property: "og:description", content: "Try Team 157’s robot control map with the interactive Drive Lab simulator." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -87,28 +90,40 @@ function ImportedSectionDriveSimulator() {
  const [turn, setTurn] = useState(0);
  const [arm, setArm] = useState(65);
  const [gripper, setGripper] = useState(45);
- const [position, setPosition] = useState({ x: 200, y: 150, angle: 0 });
+ const [position, setPosition] = useState(createArena);
+ const arena = useRef(position);
+ const apply = (next: ReturnType<typeof createArena>) => { arena.current = next; setPosition(next); };
+ const pick = () => { setGripper(45); apply(pickUpPeg(arena.current, arm)); };
+ const release = () => { setGripper(25); apply(releasePeg(arena.current)); };
  const left = Math.max(-1, Math.min(1, speed + turn));
  const right = Math.max(-1, Math.min(1, speed - turn));
  const stop = () => { setSpeed(0); setTurn(0); };
- const reset = () => { stop(); setArm(65); setGripper(45); setPosition({ x: 200, y: 150, angle: 0 }); };
+ const reset = () => { stop(); setArm(65); setGripper(45); apply(createArena()); };
  useEffect(() => {
   let frame = 0; let previous = performance.now();
   const animate = (now: number) => { const dt = Math.min((now - previous) / 1000, 0.05); previous = now;
-   if (speed || turn) setPosition(p => { const angle = p.angle + turn * 100 * dt; const rad = angle * Math.PI / 180; return { angle, x: Math.max(25, Math.min(375, p.x + Math.sin(rad) * speed * 70 * dt)), y: Math.max(35, Math.min(275, p.y - Math.cos(rad) * speed * 70 * dt)) }; });
+   if (speed || turn) { const next = stepArena(arena.current, speed, turn, dt); arena.current = next; setPosition(next); }
    frame = requestAnimationFrame(animate);
   }; frame = requestAnimationFrame(animate); return () => cancelAnimationFrame(frame);
  }, [speed, turn]);
   return (
     <section className="bg-deep py-10 text-white" tabIndex={0} aria-label="Drive simulator" onKeyDown={(event) => {
- const key = event.key.toLowerCase(); if (!['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(key)) return;
+ if (event.target instanceof HTMLInputElement) return;
+ const key = event.key.toLowerCase(); if (!['w','s','a','d','e','arrowup','arrowdown','arrowleft','arrowright',' '].includes(key)) return;
  event.preventDefault(); if (key === 'w') setSpeed(1); if (key === 's') setSpeed(-1); if (key === 'a') setTurn(-1); if (key === 'd') setTurn(1);
- if (key === 'arrowup') setArm(0); if (key === 'arrowdown') setArm(65); if (key === 'arrowleft') setGripper(25); if (key === 'arrowright') setGripper(45); if (key === ' ') stop();
+ if (key === 'e' && !event.repeat) { if (arena.current.carrying) release(); else pick(); }
+ if (key === 'arrowup') setArm(0); if (key === 'arrowdown') setArm(65); if (key === 'arrowleft') release(); if (key === 'arrowright') pick(); if (key === ' ') stop();
  }} onKeyUp={(event) => { if (['w','s'].includes(event.key.toLowerCase())) setSpeed(0); if (['a','d'].includes(event.key.toLowerCase())) setTurn(0); }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) stop(); }}>
       <div className="wrap grid gap-5 lg:grid-cols-3">
         <div className={"rounded-2xl \x62order \x62order-white/\x310 bg-navy p-5 lg:col-span-2"}>
-          <h2 className="font-bold">Test field (top view)</h2>
-          <svg className={"mt-3 w-full rounded-lg \x62g-[#\x30d2140]"} viewBox="0 0 400 300" role="img" aria-label="Simulated robot position">
+          <div className="arena-heading"><h2 className="font-bold">Peg Run</h2><span className="arena-score">{position.delivered ? '1 / 1 delivered' : '0 / 1 delivered'}</span></div>
+          <svg className="robot-arena mt-3 w-full" viewBox="0 0 400 300" role="img" aria-label={`Robot arena: ${position.status}`}>
+            <defs><pattern id="arena-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" className="arena-grid" fill="none" /></pattern></defs>
+            <rect width="400" height="300" fill="url(#arena-grid)" />
+            <rect x="7" y="7" width="386" height="286" rx="6" className="arena-wall" />
+            <rect x="20" y="220" width="85" height="60" rx="6" className="arena-start" /><text x="62" y="255" className="arena-label" textAnchor="middle">PIT</text>
+            <circle cx="330" cy="60" r="32" className={`arena-target ${position.delivered ? 'is-delivered' : ''}`} />
+            <text x="330" y="107" className="arena-label" textAnchor="middle">DROP ZONE</text>
             <line x1="0" x2="0" y1="0" y2="300" stroke="#1e3a66" />
             <line x1="50" x2="50" y1="0" y2="300" stroke="#1e3a66" />
             <line x1="100" x2="100" y1="0" y2="300" stroke="#1e3a66" />
@@ -125,8 +140,7 @@ function ImportedSectionDriveSimulator() {
             <line y1="200" y2="200" x1="0" x2="400" stroke="#1e3a66" />
             <line y1="250" y2="250" x1="0" x2="400" stroke="#1e3a66" />
             <line y1="300" y2="300" x1="0" x2="400" stroke="#1e3a66" />
-            <circle cx="330" cy="60" r="9" fill="#38BDF8" />
-            <text x="330" y="86" textAnchor="middle" fill="#bae6fd" fontSize="12">peg</text>
+            <g className="arena-peg" transform={`translate(${position.pegX} ${position.pegY})`}><ellipse cy="5" rx="10" ry="5" className="peg-shadow"/><rect x="-6" y="-9" width="12" height="16" rx="3"/><ellipse cy="-9" rx="6" ry="3" className="peg-top"/></g>
             <g transform={`translate(${position.x} ${position.y}) rotate(${position.angle})`}>
               <rect x="-16" y="-18" width="32" height="38" rx="4" fill="#2563EB" stroke="#bfdbfe" />
               <rect x="-23" y="-17" width="7" height="15" rx="2" fill="#e2e8f0" />
@@ -136,10 +150,12 @@ function ImportedSectionDriveSimulator() {
               <path d="M-12 -18 L-8 -30 M12 -18 L8 -30" stroke="#38BDF8" strokeWidth="3" />
             </g>
           </svg>
-          <p className="mt-3 text-xs leading-5 text-slate-400">Illustration only, not a physics model. The exact mixing used by the NRL library is not documented; this uses left = speed + turn and right = speed − turn.</p>
+          <div className="arena-status" role="status">{position.status}</div>
+          <div className="arena-actions"><Button onClick={pick} disabled={position.carrying || position.delivered}><Hand /> Pick up peg</Button><Button onClick={release} disabled={!position.carrying} variant="outline"><Unplug /> Release peg</Button></div>
         </div>
         <div className={"\x73pace-y-5 rounded-2xl \x62order \x62order-white/\x310 bg-navy p-5"}>
           <h2 className="font-bold">Gamepad</h2>
+          <div className="arena-drive-pad">{([{ name: 'Drive forward', Icon: ArrowUp, speed: 1, turn: 0 }, { name: 'Turn left', Icon: ArrowLeft, speed: 0, turn: -1 }, { name: 'Reverse', Icon: ArrowDown, speed: -1, turn: 0 }, { name: 'Turn right', Icon: ArrowRight, speed: 0, turn: 1 }]).map(control => <Button key={control.name} variant="outline" size="icon" title={control.name} aria-label={control.name} onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); setSpeed(control.speed); setTurn(control.turn); }} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}><control.Icon /></Button>)}</div>
           <label className="block text-sm">
             <span className="flex justify-between">
               <span>Left stick Y (speed)</span>
@@ -161,12 +177,12 @@ function ImportedSectionDriveSimulator() {
                   <path d="m18 15-6-6-6 6" />
                 </svg>
               </button>
-              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-white/\x320 \x62g-white/\x35 \x68over:\x62g-white/\x315 \x63ol-start-1"} onClick={() => setGripper(25)} aria-label="D-pad left: gripper open" aria-pressed={gripper === 25}>
+              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-white/\x320 \x62g-white/\x35 \x68over:\x62g-white/\x315 \x63ol-start-1"} onClick={release} aria-label="D-pad left: gripper open" aria-pressed={gripper === 25}>
                 <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
                   <path d="m15 18-6-6 6-6" />
                 </svg>
               </button>
-              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-sky2 bg-electric \x63ol-start-3"} onClick={() => setGripper(45)} aria-label="D-pad right: gripper closed" aria-pressed={gripper === 45}>
+              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-sky2 bg-electric \x63ol-start-3"} onClick={pick} aria-label="D-pad right: gripper closed" aria-pressed={gripper === 45}>
                 <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
                   <path d="m9 18 6-6-6-6" />
                 </svg>
