@@ -1,19 +1,25 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Circuit Survivors | NRL Team 157" }] }),
+  head: () => ({ meta: [{ title: "Circuit Survivors | NRL Team 157" }, { name: "description", content: "Circuit Survivors, NRL Team 157: seven students building, testing and competing in robotics." }, { property: "og:title", content: "Circuit Survivors | NRL Team 157" }, { property: "og:description", content: "Circuit Survivors, NRL Team 157: seven students building, testing and competing in robotics." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: { "data-site-import-popup-incomplete": "document-menu-ownership" } } },
   component: Index,
 });
 
 function Index() {
+  const [image, setImage] = useState<{ src: string; alt: string } | null>(null);
   return (
     <>
       <style>{capturedCSS}</style>
       <ImportedHeader />
-      <main className="page min-h-[70vh]" style={{ opacity: "1" }}>
+      <main onClick={(event) => {
+ const target = event.target; if (!(target instanceof Element)) return;
+ const button = target.closest('button[aria-label^="Enlarge:"]');
+ const photo = button?.querySelector('img'); if (photo) setImage({ src: photo.getAttribute('src') ?? '', alt: photo.alt });
+ }} className="page min-h-[70vh]" style={{ opacity: "1" }}>
         <ImportedSectionCircuitSurvivors />
         <section className="logo3d-sec">
           <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-2">
@@ -72,6 +78,7 @@ function Index() {
         <ImportedSectionExploreTheBuild />
         <ImportedSectionOnInstagram />
       </main>
+      <ImportedPhotoDialog image={image} close={() => setImage(null)} />
       <ImportedFooterExplore />
       <div className="fx-ring" style={{ transform: "translate(768px, 432px)" }} aria-hidden="true">
         <span />
@@ -82,6 +89,14 @@ function Index() {
 }
 
 function ImportedHeader() {
+ const [open, setOpen] = useState(false);
+ const trigger = useRef<HTMLButtonElement>(null);
+ const [progress, setProgress] = useState(0);
+ useEffect(() => {
+  const scroll = () => setProgress(100 * window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+  window.addEventListener('scroll', scroll, { passive: true }); return () => window.removeEventListener('scroll', scroll);
+ }, []);
+ useEffect(() => { const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && open) { setOpen(false); trigger.current?.focus(); } }; window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape); }, [open]);
   return (
     <header className={"sticky top-0 z-40 \x62g-navy/\x395 \x62ackdrop-blur \x62order-b \x62order-white/\x310"}>
       <div className="wrap flex h-16 items-center justify-between gap-4">
@@ -101,7 +116,7 @@ function ImportedHeader() {
           <a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white \x68over:\x62g-white/\x35"} href="/portfolio">Portfolio</a>
           <a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white \x68over:\x62g-white/\x35"} href="/glossary">Glossary</a>
         </nav>
-        <button className={"\x6cg:\x68idden text-white p-2 cursor-pointer"} aria-expanded="false" aria-label="Toggle menu">
+        <button className={"\x6cg:\x68idden text-white p-2 cursor-pointer"} ref={trigger} onClick={() => setOpen(value => !value)} aria-expanded={open} aria-label="Toggle menu">
           <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="24" width="24" xmlns="http://www.w3.org/2000/svg">
             <line x1="4" x2="20" y1="12" y2="12" />
             <line x1="4" x2="20" y1="6" y2="6" />
@@ -109,7 +124,8 @@ function ImportedHeader() {
           </svg>
         </button>
       </div>
-      <div className={"absolute bottom-0 left-0 h-0.5 \x62g-gradient-to-r \x66rom-electric \x74o-sky2"} style={{ width: "0%" }} />
+      {open && (<nav aria-label={"Mobile"} className={"lg:hidden wrap pb-4"}><a aria-current={"page"} className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-white bg-white/10 block py-3 active"} href={"/"} onClick={() => setOpen(false)}>{"Home"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/team"} onClick={() => setOpen(false)}>{"Team"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/robot"} onClick={() => setOpen(false)}>{"Robot"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/drive-lab"} onClick={() => setOpen(false)}>{"Drive Lab"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/strategy"} onClick={() => setOpen(false)}>{"Strategy"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/portfolio"} onClick={() => setOpen(false)}>{"Portfolio"}</a><a className={"relative rounded-md px-3 py-2 text-sm font-medium transition-colors text-slate-300 hover:text-white hover:bg-white/5 block py-3"} href={"/glossary"} onClick={() => setOpen(false)}>{"Glossary"}</a></nav>)}
+      <div className={"absolute bottom-0 left-0 h-0.5 \x62g-gradient-to-r \x66rom-electric \x74o-sky2"} style={{ width: `${progress}%` }} />
     </header>
   );
 }
@@ -204,6 +220,8 @@ function ImportedSectionWhereWeAreGoing() {
 }
 
 function ImportedSectionFivePrototypesOneSurvivor() {
+  const [stage, setStage] = useState(4);
+  const panels = [<div role={"tabpanel"} className={"page card mt-6 p-6 sm:p-8"}><h3 className={"text-lg font-bold"}>{"Prototype 1 (P1), 12/10/26: the base and arm"}</h3><p className={"my-3 leading-7 text-slate-600"}><strong className={"font-semibold text-ink"}>{"Build result:"}</strong>{" building the base and arm."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Why it comes first. Everything else mounts onto the base, so it has to exist before anything can be attached, and its size and layout set the limits for the rest of the design. The arm is built alongside it because the arm’s mounting position affects how the base must be laid out."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Key ideas. A base must be stiff, so that it does not twist under load, and wide enough to be stable when the arm is extended. An arm is a lever: a rigid link that pivots at one end. The longer it is, the further it reaches and the more it loads its pivot."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Questions this stage answers. Is the base square and rigid? Do the wheel positions leave room for the arm to move? Does the arm pivot freely?"}</p></div>,<div role={"tabpanel"} className={"page card mt-6 p-6 sm:p-8"}><h3 className={"text-lg font-bold"}>{"Prototype 2 (P2), 16/10/26: the gripper and the four motors"}</h3><p className={"my-3 leading-7 text-slate-600"}><strong className={"font-semibold text-ink"}>{"Build result:"}</strong>{" building the gripper and testing the four DC motors."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Why it comes here. The gripper is the part that actually touches the roll, so it is built early to check that it can hold one. Motors are tested before they are buried inside the structure, because a faulty or reversed motor is much harder to fix once everything is assembled."}</p><p className={"my-3 leading-7 text-slate-600"}>{"What a motor test involves. At low power, each motor is checked for correct direction, smooth running, abnormal noise and consistency with the other three. Matching behaviour across all four motors matters, because mismatched motors make a robot drift to one side."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Questions this stage answers. Do all four motors turn the right way? Does the gripper hold a roll without crushing or dropping it?"}</p></div>,<div role={"tabpanel"} className={"page card mt-6 p-6 sm:p-8"}><h3 className={"text-lg font-bold"}>{"Prototype 3 (P3), 22/10/26: attaching the arm and gripper"}</h3><p className={"my-3 leading-7 text-slate-600"}><strong className={"font-semibold text-ink"}>{"Build result:"}</strong>{" attaching the arm and gripper to the base."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Why it matters. This is the first full mechanical integration: parts that were built separately now have to work together. Adding an arm raises the weight high on the robot, which moves the centre of mass (the balance point) upward and can make the robot easier to tip. The arm must also swing without hitting the wheels, wires or the base."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Questions this stage answers. Does the mounting hold when the arm moves? Is the robot still stable with the arm raised and lowered? Is the arm’s sweep clear of everything?"}</p></div>,<div role={"tabpanel"} className={"page card mt-6 p-6 sm:p-8"}><h3 className={"text-lg font-bold"}>{"Prototype 4 (P4), 22/10/26: motor driver and Hexa Command Hub"}</h3><p className={"my-3 leading-7 text-slate-600"}><strong className={"font-semibold text-ink"}>{"Build result:"}</strong>{" fixing the motor driver and Hexa Command Hub to the base."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Why it matters. This stage puts the electronics on the robot. It happened on the same day as P3, which shows that the mechanical integration and the electronics mounting were planned together. Electronics must be fixed securely so that vibration does not loosen connectors, kept reachable so that ports and buttons can be used, and kept clear of moving parts."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Questions this stage answers. Are the boards firmly mounted? Can every connector be reached? Is there a clear path for wires to travel without touching the arm or wheels?"}</p></div>,<div role={"tabpanel"} className={"page card mt-6 p-6 sm:p-8"}><h3 className={"text-lg font-bold"}>{"Prototype 5 (P5), 09/11/26: cargo bay and optimised code"}</h3><p className={"my-3 leading-7 text-slate-600"}><strong className={"font-semibold text-ink"}>{"Build result:"}</strong>{" added the cargo bay mechanism and optimised the code."}</p><p className={"my-3 leading-7 text-slate-600"}>{"What changed. The cargo bay is a payload mechanism, a way to carry the roll on board. It is operated by a servo, so it needed both a mechanical structure and an electrical connection. Optimising code generally means making the program cleaner, safer or more responsive, for example by tuning constants or simplifying logic."}</p><p className={"my-3 leading-7 text-slate-600"}>{"Questions this stage answers. Does the cargo bay work reliably with the arm and gripper? Did the code change improve driving and arm motion?"}</p></div>];
   return (
     <section className="bg-paper py-16 sm:py-20">
       <div className="wrap">
@@ -215,7 +233,7 @@ function ImportedSectionFivePrototypesOneSurvivor() {
         <div className="reveal in" style={{ transitionDelay: "0ms" }}>
           <div>
             <div className="grid gap-2 sm:grid-cols-5" role="tablist" aria-label="Prototype stages">
-              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-blue-100 bg-white \x68over:\x62order-electric"} role="tab" aria-selected="false">
+              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-blue-100 bg-white \x68over:\x62order-electric"} onClick={() => setStage(0)} role="tab" aria-selected={stage === 0}>
                 <span className="flex items-baseline justify-between">
                   <span className="text-2xl font-extrabold">P1</span>
                   <span className="text-[11px] opacity-70">start</span>
@@ -223,7 +241,7 @@ function ImportedSectionFivePrototypesOneSurvivor() {
                 <span className="mt-1 block text-sm font-semibold">12/10/26</span>
                 <span className="mt-1 block text-xs leading-5 opacity-80">Base and arm</span>
               </button>
-              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-blue-100 bg-white \x68over:\x62order-electric"} role="tab" aria-selected="false">
+              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-blue-100 bg-white \x68over:\x62order-electric"} onClick={() => setStage(1)} role="tab" aria-selected={stage === 1}>
                 <span className="flex items-baseline justify-between">
                   <span className="text-2xl font-extrabold">P2</span>
                   <span className="text-[11px] opacity-70">+4 days</span>
@@ -231,7 +249,7 @@ function ImportedSectionFivePrototypesOneSurvivor() {
                 <span className="mt-1 block text-sm font-semibold">16/10/26</span>
                 <span className="mt-1 block text-xs leading-5 opacity-80">Gripper built, four motors tested</span>
               </button>
-              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-blue-100 bg-white \x68over:\x62order-electric"} role="tab" aria-selected="false">
+              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-blue-100 bg-white \x68over:\x62order-electric"} onClick={() => setStage(2)} role="tab" aria-selected={stage === 2}>
                 <span className="flex items-baseline justify-between">
                   <span className="text-2xl font-extrabold">P3</span>
                   <span className="text-[11px] opacity-70">+6 days</span>
@@ -239,7 +257,7 @@ function ImportedSectionFivePrototypesOneSurvivor() {
                 <span className="mt-1 block text-sm font-semibold">22/10/26</span>
                 <span className="mt-1 block text-xs leading-5 opacity-80">Arm and gripper attached</span>
               </button>
-              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-blue-100 bg-white \x68over:\x62order-electric"} role="tab" aria-selected="false">
+              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-blue-100 bg-white \x68over:\x62order-electric"} onClick={() => setStage(3)} role="tab" aria-selected={stage === 3}>
                 <span className="flex items-baseline justify-between">
                   <span className="text-2xl font-extrabold">P4</span>
                   <span className="text-[11px] opacity-70">same day</span>
@@ -247,7 +265,7 @@ function ImportedSectionFivePrototypesOneSurvivor() {
                 <span className="mt-1 block text-sm font-semibold">22/10/26</span>
                 <span className="mt-1 block text-xs leading-5 opacity-80">Motor driver and Hexa Command Hub fixed</span>
               </button>
-              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-electric bg-electric text-white \x73hadow-lg"} role="tab" aria-selected="true">
+              <button className={"rounded-xl \x62order p-4 text-left transition cursor-pointer \x62order-electric bg-electric text-white \x73hadow-lg"} onClick={() => setStage(4)} role="tab" aria-selected={stage === 4}>
                 <span className="flex items-baseline justify-between">
                   <span className="text-2xl font-extrabold">P5</span>
                   <span className="text-[11px] opacity-70">+18 days</span>
@@ -259,12 +277,7 @@ function ImportedSectionFivePrototypesOneSurvivor() {
             <div className={"mt-3 h-1.5 \x72ounded bg-blue-100"}>
               <div className={"h-full \x72ounded \x62g-gradient-to-r \x66rom-royal \x74o-sky2 transition-all duration-500"} style={{ width: "100%" }} />
             </div>
-            <div className="page card mt-6 p-6 sm:p-8" style={{ opacity: "1" }} role="tabpanel">
-              <h3 className="text-lg font-bold">Prototype 5 (P5), 09/11/26: cargo bay and optimised code</h3>
-              <p className="my-3 leading-7 text-slate-600"><strong className="font-semibold text-ink">Build result:</strong> added the cargo bay mechanism and optimised the code.</p>
-              <p className="my-3 leading-7 text-slate-600">What changed. The cargo bay is a payload mechanism, a way to carry the roll on board. It is operated by a servo, so it needed both a mechanical structure and an electrical connection. Optimising code generally means making the program cleaner, safer or more responsive, for example by tuning constants or simplifying logic.</p>
-              <p className="my-3 leading-7 text-slate-600">Questions this stage answers. Does the cargo bay work reliably with the arm and gripper? Did the code change improve driving and arm motion?</p>
-            </div>
+            {panels[stage]}
             <p className="mt-4 text-sm text-muted">P1 to P5 spans 28 days, and P5 is the current build. Dates are in DD/MM/YY format.</p>
           </div>
         </div>
@@ -441,7 +454,7 @@ function ImportedFooterExplore() {
         <div>
           <h2 className="mb-3 text-sm font-bold text-white">Follow the build</h2>
           <a className="inline-flex items-center gap-2 text-sm break-all hover:text-sky2" href="https://www.instagram.com/circuitsurvivors_nrl157/" rel="noreferrer" target="_blank"><svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="18" width="18" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>{" "}@circuitsurvivors_nrl157</a>
-          <button className="btn btn-ghost mt-6"><svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg> Back to top</button>
+          <button onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} className="btn btn-ghost mt-6"><svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg> Back to top</button>
         </div>
       </div>
       <div className={"\x62order-t \x62order-white/\x310"}>
@@ -452,7 +465,13 @@ function ImportedFooterExplore() {
 }
 
 function ImportedAsideEditWithLovable() {
+  const [dismissed, setDismissed] = useState(false);
+  if (dismissed) return null;
   return (
-    <aside id="lovable-badge" role="complementary" dir="ltr" lang="en" aria-label="Edit with Lovable"><a aria-label="Edit with Lovable" href="https://lovable.dev/projects/lovp_072mre51nn8ntbjpag79n6t80z?utm_source=lovable-badge" id="lovable-badge-cta" rel="noopener nofollow" target="_blank">{"\n\t\t"}<span id="lovable-badge-text">Edit with</span>{"\n\t\t"}<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">{"\n  "}<path fill="#FCFBF8" fillRule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clipRule="evenodd" />{"\n  "}<path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z" />{"\n  "}<path fill="url(#a)" fillRule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clipRule="evenodd" />{"\n  "}<defs><radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse"><stop offset=".106" stopColor="#FE7B02" /><stop offset=".394" stopColor="#FE3F21" /><stop offset=".608" stopColor="#F858BC" /><stop offset=".929" stopColor="#575ECF" /></radialGradient></defs>{"\n"}</svg>{"\n\n"}</span>{"\n\t"}</a><span id="lovable-badge-divider" aria-hidden="true" /><button id="lovable-badge-close" aria-label="Dismiss" title="Dismiss" type="button">{"\n\t\t"}<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">{"\n\t\t\t"}<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z" />{"\n\t\t"}</svg>{"\n\t"}</button></aside>
+    <aside id="lovable-badge" role="complementary" dir="ltr" lang="en" aria-label="Edit with Lovable"><a aria-label="Edit with Lovable" href="https://lovable.dev/projects/lovp_072mre51nn8ntbjpag79n6t80z?utm_source=lovable-badge" id="lovable-badge-cta" rel="noopener nofollow" target="_blank">{"\n\t\t"}<span id="lovable-badge-text">Edit with</span>{"\n\t\t"}<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">{"\n  "}<path fill="#FCFBF8" fillRule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clipRule="evenodd" />{"\n  "}<path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z" />{"\n  "}<path fill="url(#a)" fillRule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clipRule="evenodd" />{"\n  "}<defs><radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse"><stop offset=".106" stopColor="#FE7B02" /><stop offset=".394" stopColor="#FE3F21" /><stop offset=".608" stopColor="#F858BC" /><stop offset=".929" stopColor="#575ECF" /></radialGradient></defs>{"\n"}</svg>{"\n\n"}</span>{"\n\t"}</a><span id="lovable-badge-divider" aria-hidden="true" /><button onClick={() => setDismissed(true)} id="lovable-badge-close" aria-label="Dismiss" title="Dismiss" type="button">{"\n\t\t"}<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">{"\n\t\t\t"}<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z" />{"\n\t\t"}</svg>{"\n\t"}</button></aside>
   );
+}
+
+function ImportedPhotoDialog({ image, close }: { image: { src: string; alt: string } | null; close: () => void }) {
+ return <Dialog.Root open={Boolean(image)} onOpenChange={(open) => { if (!open) close(); }}><Dialog.Portal><Dialog.Overlay className="import-overlay" /><Dialog.Content className="import-dialog" aria-describedby={undefined}><Dialog.Title className="sr-only">{image?.alt}</Dialog.Title><Dialog.Close className="import-close" aria-label="Close">×</Dialog.Close>{image && <><img className="import-full-photo" src={image.src} alt={image.alt} /><p className="p-4 text-sm text-muted">{image.alt}</p></>}</Dialog.Content></Dialog.Portal></Dialog.Root>;
 }
