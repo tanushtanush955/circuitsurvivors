@@ -36,3 +36,5 @@ use the editor.
 - Keep the core's Three.js renderer inside the imported home route with dynamic imports in an effect, disposal on unmount, and ResizeObserver sizing; this preserves SSR and captured structure.
 - Mount the app-only robotics cursor in the shared root, disabling it on coarse pointers; this keeps it consistent across retained pages and dialogs.
 - Keep site-wide presentation motion in the root's pathname-scoped effect and shared glass stylesheet, using delegated pointer events and observers with cleanup and reduced-motion guards; this preserves imported controls without per-page rewrites.
+- Render the shared node network on a pointer-transparent viewport canvas, with capped node count and reduced-motion handling; this avoids full-document canvas allocation.
+- Keep Drive Lab game rules in a browser-independent module and imported game markup in its route; this makes pickup, carrying, and release testable while retaining the original control panels.
