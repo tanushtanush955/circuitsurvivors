@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -137,6 +137,24 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <RoboticsCursor />
     </QueryClientProvider>
   );
+}
+
+function RoboticsCursor() {
+  const cursor = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    const move = (event: PointerEvent) => {
+      const element = cursor.current; if (!element) return;
+      element.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
+      element.dataset['visible'] = 'true';
+      element.dataset['active'] = String(event.target instanceof Element && Boolean(event.target.closest('a,button,input,canvas,summary')));
+    };
+    const leave = () => { if (cursor.current) cursor.current.dataset['visible'] = 'false'; };
+    document.addEventListener('pointermove', move, { passive: true }); document.addEventListener('pointerleave', leave);
+    return () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); };
+  }, []);
+  return <div ref={cursor} className="robotics-cursor" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M16 2v4M5 11H2v12h3M27 11h3v12h-3"/><rect x="6" y="8" width="20" height="18" rx="4"/><path d="M11 21h10M11 14v3M21 14v3"/><circle cx="16" cy="2" r="1"/></svg><span /></div>;
 }
