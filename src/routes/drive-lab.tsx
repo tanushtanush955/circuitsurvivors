@@ -83,8 +83,28 @@ function ImportedHeader() {
 }
 
 function ImportedSectionDriveSimulator() {
+ const [speed, setSpeed] = useState(0);
+ const [turn, setTurn] = useState(0);
+ const [arm, setArm] = useState(65);
+ const [gripper, setGripper] = useState(45);
+ const [position, setPosition] = useState({ x: 200, y: 150, angle: 0 });
+ const left = Math.max(-1, Math.min(1, speed + turn));
+ const right = Math.max(-1, Math.min(1, speed - turn));
+ const stop = () => { setSpeed(0); setTurn(0); };
+ const reset = () => { stop(); setArm(65); setGripper(45); setPosition({ x: 200, y: 150, angle: 0 }); };
+ useEffect(() => {
+  let frame = 0; let previous = performance.now();
+  const animate = (now: number) => { const dt = Math.min((now - previous) / 1000, 0.05); previous = now;
+   if (speed || turn) setPosition(p => { const angle = p.angle + turn * 100 * dt; const rad = angle * Math.PI / 180; return { angle, x: Math.max(25, Math.min(375, p.x + Math.sin(rad) * speed * 70 * dt)), y: Math.max(35, Math.min(275, p.y - Math.cos(rad) * speed * 70 * dt)) }; });
+   frame = requestAnimationFrame(animate);
+  }; frame = requestAnimationFrame(animate); return () => cancelAnimationFrame(frame);
+ }, [speed, turn]);
   return (
-    <section className="bg-deep py-10 text-white" tabIndex={0} aria-label="Drive simulator">
+    <section className="bg-deep py-10 text-white" tabIndex={0} aria-label="Drive simulator" onKeyDown={(event) => {
+ const key = event.key.toLowerCase(); if (!['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(key)) return;
+ event.preventDefault(); if (key === 'w') setSpeed(1); if (key === 's') setSpeed(-1); if (key === 'a') setTurn(-1); if (key === 'd') setTurn(1);
+ if (key === 'arrowup') setArm(0); if (key === 'arrowdown') setArm(65); if (key === 'arrowleft') setGripper(25); if (key === 'arrowright') setGripper(45); if (key === ' ') stop();
+ }} onKeyUp={(event) => { if (['w','s'].includes(event.key.toLowerCase())) setSpeed(0); if (['a','d'].includes(event.key.toLowerCase())) setTurn(0); }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) stop(); }}>
       <div className="wrap grid gap-5 lg:grid-cols-3">
         <div className={"rounded-2xl \x62order \x62order-white/\x310 bg-navy p-5 lg:col-span-2"}>
           <h2 className="font-bold">Test field (top view)</h2>
@@ -107,7 +127,7 @@ function ImportedSectionDriveSimulator() {
             <line y1="300" y2="300" x1="0" x2="400" stroke="#1e3a66" />
             <circle cx="330" cy="60" r="9" fill="#38BDF8" />
             <text x="330" y="86" textAnchor="middle" fill="#bae6fd" fontSize="12">peg</text>
-            <g transform="translate(200 150) rotate(0)">
+            <g transform={`translate(${position.x} ${position.y}) rotate(${position.angle})`}>
               <rect x="-16" y="-18" width="32" height="38" rx="4" fill="#2563EB" stroke="#bfdbfe" />
               <rect x="-23" y="-17" width="7" height="15" rx="2" fill="#e2e8f0" />
               <rect x="16" y="-17" width="7" height="15" rx="2" fill="#e2e8f0" />
@@ -123,94 +143,94 @@ function ImportedSectionDriveSimulator() {
           <label className="block text-sm">
             <span className="flex justify-between">
               <span>Left stick Y (speed)</span>
-              <span className="font-mono text-sky2">0.00</span>
+              <span className="font-mono text-sky2">{speed.toFixed(2)}</span>
             </span>
-            <input className="w-full [accent-color:var(--color-electric)]" type="range" min="-1" max="1" step="0.05" defaultValue="0" />
+            <input className="w-full [accent-color:var(--color-electric)]" type="range" min="-1" max="1" step="0.05" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} />
           </label>
           <label className="block text-sm">
             <span className="flex justify-between">
               <span>Right stick X (turn)</span>
-              <span className="font-mono text-sky2">0.00</span>
+              <span className="font-mono text-sky2">{turn.toFixed(2)}</span>
             </span>
-            <input className="w-full [accent-color:var(--color-electric)]" type="range" min="-1" max="1" step="0.05" defaultValue="0" />
+            <input className="w-full [accent-color:var(--color-electric)]" type="range" min="-1" max="1" step="0.05" value={turn} onChange={(event) => setTurn(Number(event.target.value))} />
           </label>
           <div className="flex items-center justify-between gap-4">
             <div className="grid grid-cols-3 gap-1">
-              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-white/\x320 \x62g-white/\x35 \x68over:\x62g-white/\x315 \x63ol-start-2"} aria-label="D-pad up: arm raised" aria-pressed="false">
+              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-white/\x320 \x62g-white/\x35 \x68over:\x62g-white/\x315 \x63ol-start-2"} onClick={() => setArm(0)} aria-label="D-pad up: arm raised" aria-pressed={arm === 0}>
                 <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
                   <path d="m18 15-6-6-6 6" />
                 </svg>
               </button>
-              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-white/\x320 \x62g-white/\x35 \x68over:\x62g-white/\x315 \x63ol-start-1"} aria-label="D-pad left: gripper open" aria-pressed="false">
+              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-white/\x320 \x62g-white/\x35 \x68over:\x62g-white/\x315 \x63ol-start-1"} onClick={() => setGripper(25)} aria-label="D-pad left: gripper open" aria-pressed={gripper === 25}>
                 <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
                   <path d="m15 18-6-6 6-6" />
                 </svg>
               </button>
-              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-sky2 bg-electric \x63ol-start-3"} aria-label="D-pad right: gripper closed" aria-pressed="true">
+              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-sky2 bg-electric \x63ol-start-3"} onClick={() => setGripper(45)} aria-label="D-pad right: gripper closed" aria-pressed={gripper === 45}>
                 <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
                   <path d="m9 18 6-6-6-6" />
                 </svg>
               </button>
-              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-sky2 bg-electric \x63ol-start-2"} aria-label="D-pad down: arm lowered" aria-pressed="true">
+              <button className={"grid h-12 w-12 place-items-center rounded-lg \x62order cursor-pointer transition \x61ctive:\x73cale-95 \x62order-sky2 bg-electric \x63ol-start-2"} onClick={() => setArm(65)} aria-label="D-pad down: arm lowered" aria-pressed={arm === 65}>
                 <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
             </div>
             <div className={"\x73pace-y-2"}>
-              <button className="btn btn-ghost w-full"><svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="18" x="3" y="3" rx="2" /></svg> Stop</button>
-              <button className="btn btn-ghost w-full"><svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg> Reset</button>
+              <button onClick={stop} className="btn btn-ghost w-full"><svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="18" x="3" y="3" rx="2" /></svg> Stop</button>
+              <button onClick={reset} className="btn btn-ghost w-full"><svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg> Reset</button>
             </div>
           </div>
           <p className="text-xs leading-5 text-slate-400">Keyboard (after clicking in this area): W/S drive, A/D turn, arrow keys work the D-pad, Space stops.</p>
         </div>
         <div className={"rounded-2xl \x62order \x62order-white/\x310 bg-navy p-5"}>
           <h2 className="font-bold">Arm, servo S1</h2>
-          <svg className="w-full" viewBox="0 0 220 150" role="img" aria-label="Arm at 65 degrees">
+          <svg className="w-full" viewBox="0 0 220 150" role="img" aria-label={`Arm at ${arm} degrees`}>
             <rect x="20" y="115" width="110" height="18" rx="4" fill="#1d4ed8" />
-            <g style={{ transform: "rotate(12deg)", transformOrigin: "70px 75px", transition: "transform 0.5s" } as CSSProperties}>
+            <g style={{ transform: `rotate(${arm === 0 ? -55 : 12}deg)`, transformOrigin: "70px 75px", transition: "transform 0.5s" } as CSSProperties}>
               <path d="M70 70 H170 M70 84 H170" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
               <path d="M170 62 V94 L190 88 M170 62 L190 68" stroke="#38BDF8" strokeWidth="6" fill="none" strokeLinecap="round" />
             </g>
             <path d="M70 76 V115" stroke="#94a3b8" strokeWidth="10" />
             <circle cx="70" cy="77" r="9" fill="#0A192F" stroke="#38BDF8" strokeWidth="3" />
           </svg>
-          <p className="text-sm"><span className="font-mono text-sky2">65°</span> lowered</p>
+          <p className="text-sm"><span className="font-mono text-sky2">{arm}°</span> {arm === 0 ? "raised" : "lowered"}</p>
         </div>
         <div className={"rounded-2xl \x62order \x62order-white/\x310 bg-navy p-5"}>
           <h2 className="font-bold">Gripper, servo S2</h2>
-          <svg className="w-full" viewBox="0 0 220 150" role="img" aria-label="Gripper at 45 degrees">
+          <svg className="w-full" viewBox="0 0 220 150" role="img" aria-label={`Gripper at ${gripper} degrees`}>
             <circle cx="110" cy="55" r="22" fill="#bae6fd" />
             <text x="110" y="59" textAnchor="middle" fontSize="12" fill="#0A192F">roll</text>
-            <path style={{ transform: "translateX(0px)", transition: "transform 0.5s" }} d="M98 135 Q58 95 86 40" fill="none" stroke="#38BDF8" strokeWidth="8" strokeLinecap="round" />
-            <path style={{ transform: "translateX(0px)", transition: "transform 0.5s" }} d="M122 135 Q162 95 134 40" fill="none" stroke="#38BDF8" strokeWidth="8" strokeLinecap="round" />
+            <path style={{ transform: `translateX(${gripper === 25 ? -15 : 0}px)`, transition: "transform 0.5s" }} d="M98 135 Q58 95 86 40" fill="none" stroke="#38BDF8" strokeWidth="8" strokeLinecap="round" />
+            <path style={{ transform: `translateX(${gripper === 25 ? 15 : 0}px)`, transition: "transform 0.5s" }} d="M122 135 Q162 95 134 40" fill="none" stroke="#38BDF8" strokeWidth="8" strokeLinecap="round" />
             <rect x="88" y="128" width="44" height="18" rx="4" fill="#1d4ed8" />
           </svg>
-          <p className="text-sm"><span className="font-mono text-sky2">45°</span> closed</p>
+          <p className="text-sm"><span className="font-mono text-sky2">{gripper}°</span> {gripper === 25 ? "open" : "closed"}</p>
         </div>
         <div className={"rounded-2xl \x62order \x62order-white/\x310 bg-navy p-5"}>
           <h2 className="font-bold">Live output</h2>
           <div className="mt-4 text-sm">
             <div className="flex justify-between">
               <span>Left side</span>
-              <span className="font-mono text-sky2">0.00</span>
+              <span className="font-mono text-sky2">{left.toFixed(2)}</span>
             </div>
             <div className={"relative mt-1 h-2 \x72ounded \x62g-white/\x310"}>
-              <div className={"absolute h-full \x72ounded bg-sky2"} style={{ left: "50%", width: "0%" }} />
+              <div className={"absolute h-full \x72ounded bg-sky2"} style={{ left: `${50 + Math.min(0, left) * 50}%`, width: `${Math.abs(left) * 50}%` }} />
             </div>
           </div>
           <div className="mt-4 text-sm">
             <div className="flex justify-between">
               <span>Right side</span>
-              <span className="font-mono text-sky2">0.00</span>
+              <span className="font-mono text-sky2">{right.toFixed(2)}</span>
             </div>
             <div className={"relative mt-1 h-2 \x72ounded \x62g-white/\x310"}>
-              <div className={"absolute h-full \x72ounded bg-sky2"} style={{ left: "50%", width: "0%" }} />
+              <div className={"absolute h-full \x72ounded bg-sky2"} style={{ left: `${50 + Math.min(0, right) * 50}%`, width: `${Math.abs(right) * 50}%` }} />
             </div>
           </div>
-          <pre className={"mt-4 overflow-x-auto rounded-lg \x62g-black/\x330 p-3 text-[11px] leading-5 text-sky-100"}>drive.drive(0.00, 0.00);
-    arm target     = 65 deg
-    gripper target = 45 deg</pre>
+          <pre className={"mt-4 overflow-x-auto rounded-lg \x62g-black/\x330 p-3 text-[11px] leading-5 text-sky-100"}>{`drive.drive(${speed.toFixed(2)}, ${turn.toFixed(2)});
+    arm target     = ${arm} deg
+    gripper target = ${gripper} deg`}</pre>
         </div>
       </div>
     </section>
