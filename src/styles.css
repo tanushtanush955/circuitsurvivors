@@ -269,3 +269,22 @@
   --tracking-widest: .1em;
 }
 /* site-import tokens: end */
+
+/* Source-aligned states for repaired imported controls. */
+:root {
+  --import-overlay: oklch(0.1 0.025 265 / 0.8);
+  --import-panel: oklch(1 0 0);
+}
+.import-overlay { position: fixed; inset: 0; z-index: 60; background: var(--import-overlay); backdrop-filter: blur(4px); }
+.import-dialog { position: fixed; z-index: 61; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 2rem); max-width: 48rem; max-height: 90vh; overflow: auto; border-radius: 1rem; background: var(--import-panel); }
+.import-close { position: absolute; right: .75rem; top: .75rem; z-index: 10; background: var(--color-navy); color: var(--color-paper); border-radius: 50%; width: 2rem; height: 2rem; font-size: 1.5rem; cursor: pointer; }
+.import-full-photo { width: 100%; max-height: 75vh; object-fit: contain; background: var(--color-navy); }
+.import-member-dot { width: .5rem; height: .5rem; border-radius: 99px; background: var(--color-paper); opacity: .25; cursor: pointer; }
+.import-member-dot[aria-pressed="true"] { width: 2rem; background: var(--color-sky2); opacity: 1; }
+main button[aria-selected="true"], main button[aria-pressed="true"]:not(.import-member-dot) { background: var(--color-electric); color: var(--color-paper); border-color: var(--color-electric); }
+main button[aria-selected="false"], main button[aria-pressed="false"]:not(.import-member-dot) { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-ice); }
+[aria-label="Drive simulator"] button[aria-pressed="false"] { background: var(--color-navy); color: var(--color-paper); }
+[aria-label="Drive simulator"] .wrap > div { min-width: 0; }
+[aria-label="Drive simulator"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+button[hidden] { display: none; }
+.logo3d picture img { width: 100% !important; height: 100% !important; object-fit: contain; }
