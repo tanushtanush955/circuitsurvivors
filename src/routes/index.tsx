@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
 import glassCSS from "../styles/glass.css?raw";
@@ -234,7 +234,7 @@ function ImportedSectionCircuitSurvivors() {
       <div className="wrap relative z-10 flex min-h-[calc(100vh-4rem)] flex-col justify-end pb-14 pt-24">
         <div className="hero-x-big" aria-hidden="true">157</div>
         <p className="hero-x-tag"><svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg> Runner-Up · NRL HYPERDRIVE 2026</p>
-        <h1 className="hero-x-title mt-5" style={{ clipPath: "inset(0px 0% 0px 0px)", opacity: "1" } as CSSProperties}>Circuit<br />Survivors</h1>
+        <h1 className="hero-x-title t3d mt-5" aria-label="Circuit Survivors"><span className="t3d-stage" aria-hidden="true"><span className="t3d-line" data-text="Circuit"><span className="t3d-face">Circuit</span></span><span className="t3d-line" data-text="Survivors"><span className="t3d-face">Survivors</span></span><span className="t3d-rule" /></span></h1>
         <span className="hero-x-pill mt-4">Team 157 · SJPUC Bangalore</span>
         <p className="mt-5 max-w-lg leading-7 text-slate-300">Seven students, one robot and a shared goal: build something dependable enough to complete a match and capable enough to score.</p>
         <div className="mt-8 flex flex-wrap gap-3">
