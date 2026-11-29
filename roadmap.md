@@ -1,7 +1,7 @@
 # Website import
-- [ ] Make the robot cursor smaller without a surrounding box.
-- [ ] Apply the new luminous glass reference with site-wide 3D and circuit motion.
-- [ ] Verify retained controls, reduced-motion behavior, and desktop/mobile layout.
+- [x] Make the robot cursor smaller without a surrounding box.
+- [x] Apply the new luminous glass reference with site-wide 3D and circuit motion.
+- [x] Verify retained controls, reduced-motion behavior, and desktop/mobile layout.
 - [x] Refresh presentation using the Pinterest reference while preserving content and palette.
 - [x] Replace the static core with an interactive 3D emblem.
 - [x] Add an app-only robotics cursor and verify desktop/mobile rendering.
