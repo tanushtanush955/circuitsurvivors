@@ -1,4 +1,5 @@
 # Website import
+- [ ] Apply the requested heading font after confirming which Robo Sans font is intended.
 - [ ] Add animated connected-node backgrounds across retained pages.
 - [ ] Upgrade Drive Lab with robot driving, peg pickup, carrying, release and delivery.
 - [ ] Test game rules and verify keyboard/touch controls and responsive layout.
