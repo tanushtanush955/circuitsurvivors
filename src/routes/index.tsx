@@ -232,7 +232,7 @@ function ImportedSectionCircuitSurvivors() {
       <div className="hero-x-shade mix-blend-normal" />
       <div className="hero-x-wave mix-blend-screen" aria-hidden="true" />
       <div className="wrap relative z-10 flex min-h-[calc(100vh-4rem)] flex-col justify-end pb-14 pt-24">
-        <div className="hero-x-big" aria-hidden="true">157</div>
+        <div className="hero-x-big" aria-hidden="true"><span className="hero-x-one">1</span>57</div>
         <p className="hero-x-tag"><svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg> Runner-Up · NRL HYPERDRIVE 2026</p>
         <h1 className="hero-x-title mt-5" style={{ clipPath: "inset(0px 0% 0px 0px)", opacity: "1" } as CSSProperties}>Circuit<br />Survivors</h1>
         <span className="hero-x-pill mt-4">Team 157 · SJPUC Bangalore</span>

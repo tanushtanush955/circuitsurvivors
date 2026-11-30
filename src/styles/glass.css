@@ -211,3 +211,18 @@ body main > section:not(.hero-x)::after { display: none; }
 body :is(h1,h2,h3,h4,h5,h6), body .hero-x-title, body .hud-hero h1 { font-family: var(--font-heading) !important; font-weight: 400; letter-spacing: 0; overflow-wrap: anywhere; clip-path: none !important; }
 body .hero-x-title { font-size: 60px; line-height: 1.25; }
 @media (max-width: 767px) { body .hero-x-title { font-size: 34px; } }
+
+/* Inner light inside the leading digit of the hero number only. */
+body .hero-x-big { --hero-inner: oklch(0.80 0.15 205); }
+body .hero-x-big .hero-x-one {
+  display: inline-block;
+  background-image: radial-gradient(circle at 50% 44%, oklch(0.97 0.04 205) 0%, var(--hero-inner) 34%, color-mix(in oklch, var(--hero-inner) 26%, transparent) 68%, transparent 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 14px color-mix(in oklch, var(--hero-inner) 70%, transparent));
+  animation: hero-inner-light 3.5s ease-in-out infinite;
+}
+@keyframes hero-inner-light {
+  0%, 100% { filter: drop-shadow(0 0 8px color-mix(in oklch, var(--hero-inner) 45%, transparent)); }
+  50% { filter: drop-shadow(0 0 26px color-mix(in oklch, var(--hero-inner) 85%, transparent)); }
+}
