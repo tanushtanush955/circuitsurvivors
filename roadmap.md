@@ -1,5 +1,7 @@
 # Website import
-- [ ] Apply the requested heading font after confirming which Robo Sans font is intended.
+- [x] Replace Roboto headings with a close match to the supplied futuristic alphabet reference.
+- [x] Place the connected-node background beneath all page content and photos.
+- [ ] Verify heading fit and background layering across desktop and mobile pages.
 - [ ] Add animated connected-node backgrounds across retained pages.
 - [ ] Upgrade Drive Lab with robot driving, peg pickup, carrying, release and delivery.
 - [ ] Test game rules and verify keyboard/touch controls and responsive layout.

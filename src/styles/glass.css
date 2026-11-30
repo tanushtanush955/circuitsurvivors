@@ -6,6 +6,7 @@ html {
   --glass-blue: oklch(0.623898 0.197892 260.0872);
   --glass-frost: oklch(0.918511 0.041794 237.1368);
   --glass-night: oklch(0.145 0.038 265);
+  --font-heading: 'Michroma', sans-serif;
   --glass-copy: oklch(0.81 0.04 245);
   --glass-edge: color-mix(in oklch, var(--glass-frost) 27%, transparent);
   --glass-surface: linear-gradient(135deg, color-mix(in oklch, var(--glass-blue) 24%, transparent), color-mix(in oklch, var(--glass-deep) 64%, transparent));
@@ -16,6 +17,7 @@ html {
   --glass-shadow: inset 0 1px 0 color-mix(in oklch, var(--glass-frost) 25%, transparent), 0 12px 38px color-mix(in oklch, var(--glass-night) 60%, transparent);
 }
 html body {
+  isolation: isolate;
   --color-electric: var(--glass-electric);
   --color-royal: var(--glass-cobalt);
   --color-sky2: var(--glass-blue);
@@ -50,11 +52,11 @@ body header nav a:hover, body header nav a[aria-current="page"] { background: va
 .mobile-glass-link { display: block; padding: .75rem; color: var(--glass-copy); border-radius: 8px; }
 @media (min-width: 1024px) { .mobile-glass-nav { display: none; } }
 body main > section:not(.hero-x):not(.hud-hero) {
-  background: linear-gradient(115deg, color-mix(in oklch, var(--glass-deep) 30%, transparent), transparent 65%), var(--glass-night) !important;
+  background: linear-gradient(115deg, color-mix(in oklch, var(--glass-deep) 30%, transparent), transparent 65%) !important;
   border-bottom: 1px solid color-mix(in oklch, var(--glass-edge) 40%, transparent);
 }
-body main > section:nth-of-type(even):not(.hero-x):not(.hud-hero) { background: linear-gradient(125deg, var(--glass-night), color-mix(in oklch, var(--glass-deep) 40%, var(--glass-night))) !important; }
-body .hud-hero { background: linear-gradient(120deg, var(--glass-deep), var(--glass-night)) !important; }
+body main > section:nth-of-type(even):not(.hero-x):not(.hud-hero) { background: linear-gradient(125deg, transparent, color-mix(in oklch, var(--glass-deep) 40%, transparent)) !important; }
+body .hud-hero { background: linear-gradient(120deg, color-mix(in oklch, var(--glass-deep) 65%, transparent), transparent) !important; }
 body .hud-hero::before { opacity: .18; }
 body .card, body .spot, body [aria-label="Drive simulator"] .wrap > div,
 body main .grid > div.rounded-2xl {
@@ -185,8 +187,9 @@ body main .motion-ready.motion-entered { opacity: 1; }
 @keyframes glass-sweep { 0%,65% { transform: translateX(-70%); } 95%,100% { transform: translateX(70%); } }
 @media (max-width: 767px) { body .hero-x-title { font-size: 54px; } body main > section:not(.hero-x)::after { background-size: 80px 80px; } }
 @media (prefers-reduced-motion: reduce) { body main .motion-ready { opacity: 1; } body main [data-tilted] { transform: none !important; } }
-.node-background { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
-body main > section > .wrap { position: relative; z-index: 3; }
+.node-background { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.website-content { position: relative; z-index: 1; }
+body main > section > .wrap { position: relative; }
 body main > section:not(.hero-x)::after { display: none; }
 .robot-arena { aspect-ratio: 4/3; background: var(--glass-night); border: 1px solid var(--glass-edge); border-radius: 8px; }
 .robot-arena > line { display: none; }
@@ -205,4 +208,6 @@ body main > section:not(.hero-x)::after { display: none; }
 .arena-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .arena-drive-pad { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
 .arena-drive-pad button { width: 100%; height: 52px; touch-action: none; }
-body :is(h1,h2,h3,h4,h5,h6), body .hero-x-title, body .hud-hero h1 { font-family: 'Roboto', sans-serif !important; letter-spacing: 0; }
+body :is(h1,h2,h3,h4,h5,h6), body .hero-x-title, body .hud-hero h1 { font-family: var(--font-heading) !important; font-weight: 400; letter-spacing: 0; overflow-wrap: anywhere; }
+body .hero-x-title { font-size: 60px; line-height: 1.25; }
+@media (max-width: 767px) { body .hero-x-title { font-size: 34px; } }
