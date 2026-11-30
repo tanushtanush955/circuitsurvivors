@@ -213,10 +213,10 @@ body .hero-x-title { font-size: 60px; line-height: 1.25; }
 @media (max-width: 767px) { body .hero-x-title { font-size: 34px; } }
 
 /* Inner light inside the leading digit of the hero number only. */
-body .hero-x-big { --hero-inner: oklch(0.72 0.24 350); }
+body .hero-x-big { --hero-inner: oklch(0.80 0.15 205); }
 body .hero-x-big .hero-x-one {
   display: inline-block;
-  background-image: radial-gradient(circle at 50% 44%, oklch(0.96 0.05 350) 0%, var(--hero-inner) 34%, color-mix(in oklch, var(--hero-inner) 26%, transparent) 68%, transparent 100%);
+  background-image: radial-gradient(circle at 50% 44%, oklch(0.97 0.04 205) 0%, var(--hero-inner) 34%, color-mix(in oklch, var(--hero-inner) 26%, transparent) 68%, transparent 100%);
   -webkit-background-clip: text;
   background-clip: text;
   filter: drop-shadow(0 0 14px color-mix(in oklch, var(--hero-inner) 70%, transparent));
