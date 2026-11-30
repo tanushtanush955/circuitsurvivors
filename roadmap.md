@@ -21,3 +21,4 @@
 - [x] Restore controls and validate each imported page on desktop and phone.
 - [x] Report remaining static motion and unimported pages in the handoff.
 - [x] Add a cyan inner light inside the leading digit of the hero team number.
+- [x] Remove the 16 AWG harness from the robot page, including its Section 09 sentences.
