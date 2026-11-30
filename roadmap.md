@@ -1,8 +1,8 @@
 # Website import
 - [x] Replace Roboto headings with a close match to the supplied futuristic alphabet reference.
 - [x] Place the connected-node background beneath all page content and photos.
-- [ ] Verify heading fit and background layering across desktop and mobile pages.
-- [ ] Add animated connected-node backgrounds across retained pages.
+- [x] Verify heading fit and background layering across desktop and mobile pages.
+- [x] Add animated connected-node backgrounds across retained pages.
 - [ ] Upgrade Drive Lab with robot driving, peg pickup, carrying, release and delivery.
 - [ ] Test game rules and verify keyboard/touch controls and responsive layout.
 - [x] Make the robot cursor smaller without a surrounding box.
