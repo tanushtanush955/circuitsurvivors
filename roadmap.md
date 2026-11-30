@@ -20,3 +20,4 @@
 - [x] Record source controls at desktop and phone sizes.
 - [x] Restore controls and validate each imported page on desktop and phone.
 - [x] Report remaining static motion and unimported pages in the handoff.
+- [x] Add a cyan inner light inside the leading digit of the hero team number.
